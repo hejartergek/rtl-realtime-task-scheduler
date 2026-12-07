@@ -1,0 +1,19 @@
+{
+    "total_cells": 4577,
+    "cell_types": {
+        "$_NOT_": 38,
+        "$_ORNOT_": 758,
+        "$_AND_": 1053,
+        "$_ANDNOT_": 274,
+        "$_XNOR_": 156,
+        "$_NAND_": 840,
+        "$_NOR_": 88,
+        "$_OR_": 153,
+        "$_XOR_": 42,
+        "$_MUX_": 574,
+        "$_SDFFCE_PN0P_": 472,
+        "$_SDFFE_PP0P_": 79,
+        "$_SDFF_PP0_": 42,
+        "$scopeinfo": 8
+    }
+}

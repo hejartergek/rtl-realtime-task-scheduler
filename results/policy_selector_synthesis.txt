@@ -1,0 +1,1360 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66 (git sha1 86f2ddebce7e98ce7cacc27e8a5c14cb53b51b51)
+
+-- Running command `read_verilog rtl/priority_arbiter.v rtl/edf_scheduler.v rtl/scheduling_policy_selector.v; synth -top scheduling_policy_selector; stat; check -assert' --
+
+1. Executing Verilog-2005 frontend: rtl/priority_arbiter.v
+Parsing Verilog input from `rtl/priority_arbiter.v' to AST representation.
+Generating RTLIL representation for module `\priority_arbiter'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/edf_scheduler.v
+Parsing Verilog input from `rtl/edf_scheduler.v' to AST representation.
+Generating RTLIL representation for module `\edf_scheduler'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/scheduling_policy_selector.v
+Parsing Verilog input from `rtl/scheduling_policy_selector.v' to AST representation.
+Generating RTLIL representation for module `\scheduling_policy_selector'.
+Successfully finished Verilog frontend.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \scheduling_policy_selector
+Used module:     \edf_scheduler
+Used module:     \priority_arbiter
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \scheduling_policy_selector
+Used module:     \edf_scheduler
+Used module:     \priority_arbiter
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 16 switch rules as full_case in process $proc$rtl/edf_scheduler.v:12$28 in module edf_scheduler.
+Marked 16 switch rules as full_case in process $proc$rtl/priority_arbiter.v:12$2 in module priority_arbiter.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 8 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~32 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$28'.
+     1/48: $16\selected_deadline[31:0]
+     2/48: $16\selected_index[2:0]
+     3/48: $16\selected_valid[0:0]
+     4/48: $15\selected_deadline[31:0]
+     5/48: $15\selected_index[2:0]
+     6/48: $15\selected_valid[0:0]
+     7/48: $14\selected_deadline[31:0]
+     8/48: $14\selected_index[2:0]
+     9/48: $14\selected_valid[0:0]
+    10/48: $13\selected_deadline[31:0]
+    11/48: $13\selected_index[2:0]
+    12/48: $13\selected_valid[0:0]
+    13/48: $12\selected_deadline[31:0]
+    14/48: $12\selected_index[2:0]
+    15/48: $12\selected_valid[0:0]
+    16/48: $11\selected_deadline[31:0]
+    17/48: $11\selected_index[2:0]
+    18/48: $11\selected_valid[0:0]
+    19/48: $10\selected_deadline[31:0]
+    20/48: $10\selected_index[2:0]
+    21/48: $10\selected_valid[0:0]
+    22/48: $9\selected_deadline[31:0]
+    23/48: $9\selected_index[2:0]
+    24/48: $9\selected_valid[0:0]
+    25/48: $8\selected_deadline[31:0]
+    26/48: $8\selected_index[2:0]
+    27/48: $8\selected_valid[0:0]
+    28/48: $7\selected_deadline[31:0]
+    29/48: $7\selected_index[2:0]
+    30/48: $7\selected_valid[0:0]
+    31/48: $6\selected_deadline[31:0]
+    32/48: $6\selected_index[2:0]
+    33/48: $6\selected_valid[0:0]
+    34/48: $5\selected_deadline[31:0]
+    35/48: $5\selected_index[2:0]
+    36/48: $5\selected_valid[0:0]
+    37/48: $4\selected_deadline[31:0]
+    38/48: $4\selected_index[2:0]
+    39/48: $4\selected_valid[0:0]
+    40/48: $3\selected_deadline[31:0]
+    41/48: $3\selected_index[2:0]
+    42/48: $3\selected_valid[0:0]
+    43/48: $2\selected_deadline[31:0]
+    44/48: $2\selected_index[2:0]
+    45/48: $2\selected_valid[0:0]
+    46/48: $1\selected_deadline[31:0]
+    47/48: $1\selected_index[2:0]
+    48/48: $1\selected_valid[0:0]
+Creating decoders for process `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$2'.
+     1/48: $16\selected_priority[2:0]
+     2/48: $16\selected_index[2:0]
+     3/48: $16\selected_valid[0:0]
+     4/48: $15\selected_priority[2:0]
+     5/48: $15\selected_index[2:0]
+     6/48: $15\selected_valid[0:0]
+     7/48: $14\selected_priority[2:0]
+     8/48: $14\selected_index[2:0]
+     9/48: $14\selected_valid[0:0]
+    10/48: $13\selected_priority[2:0]
+    11/48: $13\selected_index[2:0]
+    12/48: $13\selected_valid[0:0]
+    13/48: $12\selected_priority[2:0]
+    14/48: $12\selected_index[2:0]
+    15/48: $12\selected_valid[0:0]
+    16/48: $11\selected_priority[2:0]
+    17/48: $11\selected_index[2:0]
+    18/48: $11\selected_valid[0:0]
+    19/48: $10\selected_priority[2:0]
+    20/48: $10\selected_index[2:0]
+    21/48: $10\selected_valid[0:0]
+    22/48: $9\selected_priority[2:0]
+    23/48: $9\selected_index[2:0]
+    24/48: $9\selected_valid[0:0]
+    25/48: $8\selected_priority[2:0]
+    26/48: $8\selected_index[2:0]
+    27/48: $8\selected_valid[0:0]
+    28/48: $7\selected_priority[2:0]
+    29/48: $7\selected_index[2:0]
+    30/48: $7\selected_valid[0:0]
+    31/48: $6\selected_priority[2:0]
+    32/48: $6\selected_index[2:0]
+    33/48: $6\selected_valid[0:0]
+    34/48: $5\selected_priority[2:0]
+    35/48: $5\selected_index[2:0]
+    36/48: $5\selected_valid[0:0]
+    37/48: $4\selected_priority[2:0]
+    38/48: $4\selected_index[2:0]
+    39/48: $4\selected_valid[0:0]
+    40/48: $3\selected_priority[2:0]
+    41/48: $3\selected_index[2:0]
+    42/48: $3\selected_valid[0:0]
+    43/48: $2\selected_priority[2:0]
+    44/48: $2\selected_index[2:0]
+    45/48: $2\selected_valid[0:0]
+    46/48: $1\selected_priority[2:0]
+    47/48: $1\selected_index[2:0]
+    48/48: $1\selected_valid[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\edf_scheduler.\i' from process `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$28'.
+No latch inferred for signal `\edf_scheduler.\selected_valid' from process `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$28'.
+No latch inferred for signal `\edf_scheduler.\selected_index' from process `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$28'.
+No latch inferred for signal `\edf_scheduler.\selected_deadline' from process `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$28'.
+No latch inferred for signal `\priority_arbiter.\i' from process `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$2'.
+No latch inferred for signal `\priority_arbiter.\selected_valid' from process `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$2'.
+No latch inferred for signal `\priority_arbiter.\selected_index' from process `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$2'.
+No latch inferred for signal `\priority_arbiter.\selected_priority' from process `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$2'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 16 empty switches in `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$28'.
+Removing empty process `edf_scheduler.$proc$rtl/edf_scheduler.v:12$28'.
+Found and cleaned up 16 empty switches in `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$2'.
+Removing empty process `priority_arbiter.$proc$rtl/priority_arbiter.v:12$2'.
+Cleaned up 32 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+<suppressed ~4 debug messages>
+Optimizing module priority_arbiter.
+<suppressed ~4 debug messages>
+
+4.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+Removed 2 unused cells and 264 unused wires.
+<suppressed ~5 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module scheduling_policy_selector...
+Checking module edf_scheduler...
+Checking module priority_arbiter...
+Found and reported 0 problems.
+
+4.6. Executing OPT pass (performing simple optimizations).
+
+4.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 90 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 90 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduling_policy_selector..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edf_scheduler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$253.
+    dead port 2/2 on $mux $procmux$248.
+    dead port 2/2 on $mux $procmux$259.
+    dead port 2/2 on $mux $procmux$233.
+    dead port 2/2 on $mux $procmux$227.
+    dead port 2/2 on $mux $procmux$221.
+    dead port 2/2 on $mux $procmux$206.
+    dead port 2/2 on $mux $procmux$200.
+    dead port 2/2 on $mux $procmux$194.
+    dead port 2/2 on $mux $procmux$179.
+    dead port 2/2 on $mux $procmux$173.
+    dead port 2/2 on $mux $procmux$167.
+    dead port 2/2 on $mux $procmux$152.
+    dead port 2/2 on $mux $procmux$146.
+    dead port 2/2 on $mux $procmux$140.
+    dead port 2/2 on $mux $procmux$125.
+    dead port 2/2 on $mux $procmux$119.
+    dead port 2/2 on $mux $procmux$113.
+    dead port 2/2 on $mux $procmux$98.
+    dead port 2/2 on $mux $procmux$92.
+    dead port 2/2 on $mux $procmux$86.
+    dead port 2/2 on $mux $procmux$71.
+    dead port 2/2 on $mux $procmux$65.
+    dead port 2/2 on $mux $procmux$59.
+Running muxtree optimizer on module \priority_arbiter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$468.
+    dead port 2/2 on $mux $procmux$463.
+    dead port 2/2 on $mux $procmux$474.
+    dead port 2/2 on $mux $procmux$448.
+    dead port 2/2 on $mux $procmux$442.
+    dead port 2/2 on $mux $procmux$436.
+    dead port 2/2 on $mux $procmux$421.
+    dead port 2/2 on $mux $procmux$415.
+    dead port 2/2 on $mux $procmux$409.
+    dead port 2/2 on $mux $procmux$394.
+    dead port 2/2 on $mux $procmux$388.
+    dead port 2/2 on $mux $procmux$382.
+    dead port 2/2 on $mux $procmux$367.
+    dead port 2/2 on $mux $procmux$361.
+    dead port 2/2 on $mux $procmux$355.
+    dead port 2/2 on $mux $procmux$340.
+    dead port 2/2 on $mux $procmux$334.
+    dead port 2/2 on $mux $procmux$328.
+    dead port 2/2 on $mux $procmux$313.
+    dead port 2/2 on $mux $procmux$307.
+    dead port 2/2 on $mux $procmux$301.
+    dead port 2/2 on $mux $procmux$286.
+    dead port 2/2 on $mux $procmux$280.
+    dead port 2/2 on $mux $procmux$274.
+Removed 48 multiplexer ports.
+<suppressed ~662 debug messages>
+
+4.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduling_policy_selector.
+  Optimizing cells in module \edf_scheduler.
+  Optimizing cells in module \priority_arbiter.
+Performed a total of 0 changes.
+
+4.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 66 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 66 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+Removed 0 unused cells and 48 unused wires.
+<suppressed ~2 debug messages>
+
+4.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+<suppressed ~1 debug messages>
+Optimizing module priority_arbiter.
+<suppressed ~1 debug messages>
+
+4.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduling_policy_selector..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edf_scheduler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \priority_arbiter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~382 debug messages>
+
+4.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduling_policy_selector.
+  Optimizing cells in module \edf_scheduler.
+  Optimizing cells in module \priority_arbiter.
+Performed a total of 0 changes.
+
+4.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 65 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 65 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~2 debug messages>
+
+4.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduling_policy_selector..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edf_scheduler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \priority_arbiter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~382 debug messages>
+
+4.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduling_policy_selector.
+  Optimizing cells in module \edf_scheduler.
+  Optimizing cells in module \priority_arbiter.
+Performed a total of 0 changes.
+
+4.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 65 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 65 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+
+4.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.6.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.7. Executing FSM pass (extract and optimize FSM).
+
+4.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+
+4.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 65 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 65 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduling_policy_selector..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edf_scheduler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \priority_arbiter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~382 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduling_policy_selector.
+  Optimizing cells in module \edf_scheduler.
+  Optimizing cells in module \priority_arbiter.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 65 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 65 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+
+4.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 3) from mux cell edf_scheduler.$procmux$225 ($mux).
+Removed top 2 bits (of 3) from mux cell edf_scheduler.$procmux$239 ($mux).
+Removed top 2 bits (of 3) from wire edf_scheduler.$4\selected_index[2:0].
+Removed top 2 bits (of 3) from wire edf_scheduler.$3\selected_index[2:0].
+Removed top 2 bits (of 3) from mux cell priority_arbiter.$procmux$440 ($mux).
+Removed top 2 bits (of 3) from mux cell priority_arbiter.$procmux$454 ($mux).
+Removed top 2 bits (of 3) from wire priority_arbiter.$4\selected_index[2:0].
+Removed top 2 bits (of 3) from wire priority_arbiter.$3\selected_index[2:0].
+
+4.10. Executing PEEPOPT pass (run peephole optimizers).
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~2 debug messages>
+
+4.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module scheduling_policy_selector:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module edf_scheduler:
+  creating $alu model for $lt$rtl/edf_scheduler.v:23$51 ($lt): new $alu
+  creating $alu model for $lt$rtl/edf_scheduler.v:23$48 ($lt): new $alu
+  creating $alu model for $lt$rtl/edf_scheduler.v:23$45 ($lt): new $alu
+  creating $alu model for $lt$rtl/edf_scheduler.v:23$42 ($lt): new $alu
+  creating $alu model for $lt$rtl/edf_scheduler.v:23$39 ($lt): new $alu
+  creating $alu model for $lt$rtl/edf_scheduler.v:23$36 ($lt): new $alu
+  creating $alu model for $lt$rtl/edf_scheduler.v:23$33 ($lt): new $alu
+  creating $alu cell for $lt$rtl/edf_scheduler.v:23$33: $auto$alumacc.cc:512:replace_alu$496
+  creating $alu cell for $lt$rtl/edf_scheduler.v:23$36: $auto$alumacc.cc:512:replace_alu$501
+  creating $alu cell for $lt$rtl/edf_scheduler.v:23$39: $auto$alumacc.cc:512:replace_alu$506
+  creating $alu cell for $lt$rtl/edf_scheduler.v:23$42: $auto$alumacc.cc:512:replace_alu$511
+  creating $alu cell for $lt$rtl/edf_scheduler.v:23$45: $auto$alumacc.cc:512:replace_alu$516
+  creating $alu cell for $lt$rtl/edf_scheduler.v:23$48: $auto$alumacc.cc:512:replace_alu$521
+  creating $alu cell for $lt$rtl/edf_scheduler.v:23$51: $auto$alumacc.cc:512:replace_alu$526
+  created 7 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module priority_arbiter:
+  creating $alu model for $gt$rtl/priority_arbiter.v:23$25 ($gt): new $alu
+  creating $alu model for $gt$rtl/priority_arbiter.v:23$22 ($gt): new $alu
+  creating $alu model for $gt$rtl/priority_arbiter.v:23$19 ($gt): new $alu
+  creating $alu model for $gt$rtl/priority_arbiter.v:23$16 ($gt): new $alu
+  creating $alu model for $gt$rtl/priority_arbiter.v:23$13 ($gt): new $alu
+  creating $alu model for $gt$rtl/priority_arbiter.v:23$10 ($gt): new $alu
+  creating $alu model for $gt$rtl/priority_arbiter.v:23$7 ($gt): new $alu
+  creating $alu cell for $gt$rtl/priority_arbiter.v:23$7: $auto$alumacc.cc:512:replace_alu$538
+  creating $alu cell for $gt$rtl/priority_arbiter.v:23$10: $auto$alumacc.cc:512:replace_alu$549
+  creating $alu cell for $gt$rtl/priority_arbiter.v:23$13: $auto$alumacc.cc:512:replace_alu$560
+  creating $alu cell for $gt$rtl/priority_arbiter.v:23$16: $auto$alumacc.cc:512:replace_alu$571
+  creating $alu cell for $gt$rtl/priority_arbiter.v:23$19: $auto$alumacc.cc:512:replace_alu$582
+  creating $alu cell for $gt$rtl/priority_arbiter.v:23$22: $auto$alumacc.cc:512:replace_alu$593
+  creating $alu cell for $gt$rtl/priority_arbiter.v:23$25: $auto$alumacc.cc:512:replace_alu$604
+  created 7 $alu and 0 $macc cells.
+
+4.13. Executing SHARE pass (SAT-based resource sharing).
+
+4.14. Executing OPT pass (performing simple optimizations).
+
+4.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 72 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 93 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduling_policy_selector..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edf_scheduler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \priority_arbiter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~382 debug messages>
+
+4.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduling_policy_selector.
+  Optimizing cells in module \edf_scheduler.
+  Optimizing cells in module \priority_arbiter.
+Performed a total of 0 changes.
+
+4.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 72 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 93 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+Removed 0 unused cells and 14 unused wires.
+<suppressed ~2 debug messages>
+
+4.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduling_policy_selector..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edf_scheduler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \priority_arbiter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~382 debug messages>
+
+4.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduling_policy_selector.
+  Optimizing cells in module \edf_scheduler.
+  Optimizing cells in module \priority_arbiter.
+Performed a total of 0 changes.
+
+4.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 72 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 93 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+
+4.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.15. Executing MEMORY pass.
+
+4.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+
+4.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+
+4.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+
+4.17. Executing OPT pass (performing simple optimizations).
+
+4.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+<suppressed ~10 debug messages>
+Optimizing module priority_arbiter.
+<suppressed ~10 debug messages>
+
+4.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 70 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 91 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~2 debug messages>
+
+4.17.5. Finished fast OPT passes.
+
+4.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.19. Executing OPT pass (performing simple optimizations).
+
+4.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 70 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 91 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduling_policy_selector..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edf_scheduler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \priority_arbiter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~316 debug messages>
+
+4.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduling_policy_selector.
+  Optimizing cells in module \edf_scheduler.
+    Consolidated identical input bits for $mux cell $procmux$198:
+      Old ports: A={ 2'00 $3\selected_index[2:0] }, B=3'010, Y=$6\selected_index[2:0]
+      New ports: A={ 1'0 $3\selected_index[2:0] }, B=2'10, Y=$6\selected_index[2:0] [1:0]
+      New connections: $6\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \edf_scheduler.
+    Consolidated identical input bits for $mux cell $procmux$212:
+      Old ports: A={ 2'00 $3\selected_index[2:0] }, B=$6\selected_index[2:0], Y=$5\selected_index[2:0]
+      New ports: A={ 1'0 $3\selected_index[2:0] }, B=$6\selected_index[2:0] [1:0], Y=$5\selected_index[2:0] [1:0]
+      New connections: $5\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \edf_scheduler.
+    Consolidated identical input bits for $mux cell $procmux$171:
+      Old ports: A=$5\selected_index[2:0], B=3'011, Y=$8\selected_index[2:0]
+      New ports: A=$5\selected_index[2:0] [1:0], B=2'11, Y=$8\selected_index[2:0] [1:0]
+      New connections: $8\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \edf_scheduler.
+    Consolidated identical input bits for $mux cell $procmux$185:
+      Old ports: A=$5\selected_index[2:0], B=$8\selected_index[2:0], Y=$7\selected_index[2:0]
+      New ports: A=$5\selected_index[2:0] [1:0], B=$8\selected_index[2:0] [1:0], Y=$7\selected_index[2:0] [1:0]
+      New connections: $7\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \edf_scheduler.
+  Optimizing cells in module \priority_arbiter.
+    Consolidated identical input bits for $mux cell $procmux$413:
+      Old ports: A={ 2'00 $3\selected_index[2:0] }, B=3'010, Y=$6\selected_index[2:0]
+      New ports: A={ 1'0 $3\selected_index[2:0] }, B=2'10, Y=$6\selected_index[2:0] [1:0]
+      New connections: $6\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \priority_arbiter.
+    Consolidated identical input bits for $mux cell $procmux$427:
+      Old ports: A={ 2'00 $3\selected_index[2:0] }, B=$6\selected_index[2:0], Y=$5\selected_index[2:0]
+      New ports: A={ 1'0 $3\selected_index[2:0] }, B=$6\selected_index[2:0] [1:0], Y=$5\selected_index[2:0] [1:0]
+      New connections: $5\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \priority_arbiter.
+    Consolidated identical input bits for $mux cell $procmux$386:
+      Old ports: A=$5\selected_index[2:0], B=3'011, Y=$8\selected_index[2:0]
+      New ports: A=$5\selected_index[2:0] [1:0], B=2'11, Y=$8\selected_index[2:0] [1:0]
+      New connections: $8\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \priority_arbiter.
+    Consolidated identical input bits for $mux cell $procmux$400:
+      Old ports: A=$5\selected_index[2:0], B=$8\selected_index[2:0], Y=$7\selected_index[2:0]
+      New ports: A=$5\selected_index[2:0] [1:0], B=$8\selected_index[2:0] [1:0], Y=$7\selected_index[2:0] [1:0]
+      New connections: $7\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \priority_arbiter.
+Performed a total of 8 changes.
+
+4.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 70 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 91 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.19.6. Executing OPT_SHARE pass.
+
+4.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+
+4.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduling_policy_selector..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edf_scheduler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \priority_arbiter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~316 debug messages>
+
+4.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduling_policy_selector.
+  Optimizing cells in module \edf_scheduler.
+  Optimizing cells in module \priority_arbiter.
+Performed a total of 0 changes.
+
+4.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 4 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 70 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 91 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.19.14. Executing OPT_SHARE pass.
+
+4.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+
+4.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.19.18. Finished fast OPT passes. (There is nothing left to do.)
+
+4.20. Executing TECHMAP pass (map to technology primitives).
+
+4.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1753 debug messages>
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+<suppressed ~919 debug messages>
+Optimizing module priority_arbiter.
+<suppressed ~107 debug messages>
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 6 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 2429 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 258 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+Removed 609 unused cells and 753 unused wires.
+<suppressed ~611 debug messages>
+
+4.21.5. Finished fast OPT passes.
+
+4.22. Executing ABC pass (technology mapping using ABC).
+
+4.22.1. Extracting gate netlist of module `\scheduling_policy_selector' to `<abc-temp-dir>/input.blif'..
+
+4.22.1.1. Executed ABC.
+Extracted 4 gates and 13 wires to a netlist network with 9 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Jul  9 2026 18:17:30)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+4.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:        4
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+4.22.2. Extracting gate netlist of module `\edf_scheduler' to `<abc-temp-dir>/input.blif'..
+
+4.22.2.1. Executed ABC.
+Extracted 1841 gates and 2107 wires to a netlist network with 264 inputs and 36 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Jul  9 2026 18:17:30)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+4.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      339
+ABC RESULTS:            ANDNOT cells:      136
+ABC RESULTS:               MUX cells:      191
+ABC RESULTS:              NAND cells:      385
+ABC RESULTS:               NOR cells:       30
+ABC RESULTS:               NOT cells:       28
+ABC RESULTS:                OR cells:      105
+ABC RESULTS:             ORNOT cells:      222
+ABC RESULTS:              XNOR cells:       44
+ABC RESULTS:               XOR cells:        9
+ABC RESULTS:        internal signals:     1807
+ABC RESULTS:           input signals:      264
+ABC RESULTS:          output signals:       36
+Removing temp directory.
+
+4.22.3. Extracting gate netlist of module `\priority_arbiter' to `<abc-temp-dir>/input.blif'..
+
+4.22.3.1. Executed ABC.
+Extracted 237 gates and 271 wires to a netlist network with 32 inputs and 7 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Jul  9 2026 18:17:30)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+4.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       21
+ABC RESULTS:            ANDNOT cells:        7
+ABC RESULTS:               MUX cells:       14
+ABC RESULTS:              NAND cells:       54
+ABC RESULTS:                OR cells:       17
+ABC RESULTS:             ORNOT cells:       15
+ABC RESULTS:        internal signals:      232
+ABC RESULTS:           input signals:       32
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+Removing global temp directory.
+
+4.23. Executing OPT pass (performing simple optimizations).
+
+4.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduling_policy_selector.
+Optimizing module edf_scheduler.
+Optimizing module priority_arbiter.
+
+4.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduling_policy_selector'.
+Computing hashes of 6 cells of `\scheduling_policy_selector'.
+Finding duplicate cells in `\scheduling_policy_selector'.
+Finding identical cells in module `\edf_scheduler'.
+Computing hashes of 1489 cells of `\edf_scheduler'.
+Finding duplicate cells in `\edf_scheduler'.
+Finding identical cells in module `\priority_arbiter'.
+Computing hashes of 128 cells of `\priority_arbiter'.
+Finding duplicate cells in `\priority_arbiter'.
+Removed a total of 0 cells.
+
+4.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduling_policy_selector..
+Finding unused cells or wires in module \edf_scheduler..
+Finding unused cells or wires in module \priority_arbiter..
+Removed 0 unused cells and 1147 unused wires.
+<suppressed ~3 debug messages>
+
+4.23.5. Finished fast OPT passes.
+
+4.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `scheduling_policy_selector'. Setting top module to scheduling_policy_selector.
+
+4.24.1. Analyzing design hierarchy..
+Top module:  \scheduling_policy_selector
+Used module:     \edf_scheduler
+Used module:     \priority_arbiter
+
+4.24.2. Analyzing design hierarchy..
+Top module:  \scheduling_policy_selector
+Used module:     \edf_scheduler
+Used module:     \priority_arbiter
+Removed 0 unused modules.
+
+4.25. Printing statistics.
+
+=== scheduling_policy_selector ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       12 wires
+      336 wire bits
+       12 public wires
+      336 public wire bits
+        6 ports
+      293 port bits
+        4 cells
+        4   $_MUX_
+        2 submodules
+        1   edf_scheduler
+        1   priority_arbiter
+
+=== edf_scheduler ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1459 wires
+     1785 wire bits
+        6 public wires
+      332 public wire bits
+        5 ports
+      300 port bits
+     1489 cells
+      136   $_ANDNOT_
+      339   $_AND_
+      191   $_MUX_
+      385   $_NAND_
+       30   $_NOR_
+       28   $_NOT_
+      222   $_ORNOT_
+      105   $_OR_
+       44   $_XNOR_
+        9   $_XOR_
+
+=== priority_arbiter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      127 wires
+      192 wire bits
+        6 public wires
+       71 public wire bits
+        5 ports
+       39 port bits
+      128 cells
+        7   $_ANDNOT_
+       21   $_AND_
+       14   $_MUX_
+       54   $_NAND_
+       15   $_ORNOT_
+       17   $_OR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1621 scheduling_policy_selector
+     1489 edf_scheduler
+      128 priority_arbiter
+
+        +----------Count including submodules.
+        | 
+     1598 wires
+     2313 wire bits
+       24 public wires
+      739 public wire bits
+       16 ports
+      632 port bits
+        - memories
+        - memory bits
+        - processes
+     1621 cells
+      143   $_ANDNOT_
+      360   $_AND_
+      209   $_MUX_
+      439   $_NAND_
+       30   $_NOR_
+       28   $_NOT_
+      237   $_ORNOT_
+      122   $_OR_
+       44   $_XNOR_
+        9   $_XOR_
+        2 submodules
+        1   edf_scheduler
+        1   priority_arbiter
+
+4.26. Executing CHECK pass (checking for obvious problems).
+Checking module scheduling_policy_selector...
+Checking module edf_scheduler...
+Checking module priority_arbiter...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== scheduling_policy_selector ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       12 wires
+      336 wire bits
+       12 public wires
+      336 public wire bits
+        6 ports
+      293 port bits
+        4 cells
+        4   $_MUX_
+        2 submodules
+        1   edf_scheduler
+        1   priority_arbiter
+
+=== edf_scheduler ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1459 wires
+     1785 wire bits
+        6 public wires
+      332 public wire bits
+        5 ports
+      300 port bits
+     1489 cells
+      136   $_ANDNOT_
+      339   $_AND_
+      191   $_MUX_
+      385   $_NAND_
+       30   $_NOR_
+       28   $_NOT_
+      222   $_ORNOT_
+      105   $_OR_
+       44   $_XNOR_
+        9   $_XOR_
+
+=== priority_arbiter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      127 wires
+      192 wire bits
+        6 public wires
+       71 public wire bits
+        5 ports
+       39 port bits
+      128 cells
+        7   $_ANDNOT_
+       21   $_AND_
+       14   $_MUX_
+       54   $_NAND_
+       15   $_ORNOT_
+       17   $_OR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1621 scheduling_policy_selector
+     1489 edf_scheduler
+      128 priority_arbiter
+
+        +----------Count including submodules.
+        | 
+     1598 wires
+     2313 wire bits
+       24 public wires
+      739 public wire bits
+       16 ports
+      632 port bits
+        - memories
+        - memory bits
+        - processes
+     1621 cells
+      143   $_ANDNOT_
+      360   $_AND_
+      209   $_MUX_
+      439   $_NAND_
+       30   $_NOR_
+       28   $_NOT_
+      237   $_ORNOT_
+      122   $_OR_
+       44   $_XNOR_
+        9   $_XOR_
+        2 submodules
+        1   edf_scheduler
+        1   priority_arbiter
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module scheduling_policy_selector...
+Checking module edf_scheduler...
+Checking module priority_arbiter...
+Found and reported 0 problems.
+
+End of script. Logfile hash: 638a601e12, time: 0.58s, user: 0.10s, system: 0.12s, MEM: 24.48 MB peak
+Yosys 0.66 (git sha1 86f2ddebce7e98ce7cacc27e8a5c14cb53b51b51)
+Time spent: 64% 1x abc (0 sec), 7% 19x opt_clean (0 sec), ...

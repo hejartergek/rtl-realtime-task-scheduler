@@ -1,0 +1,2051 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66 (git sha1 86f2ddebce7e98ce7cacc27e8a5c14cb53b51b51)
+
+-- Running command `read_verilog rtl/*.v; hierarchy -check -top scheduler_top; synth -top scheduler_top -flatten; stat; check -assert; write_json results/scheduler_flat.json' --
+
+1. Executing Verilog-2005 frontend: rtl/deadline_monitor.v
+Parsing Verilog input from `rtl/deadline_monitor.v' to AST representation.
+Generating RTLIL representation for module `\deadline_monitor'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/edf_scheduler.v
+Parsing Verilog input from `rtl/edf_scheduler.v' to AST representation.
+Generating RTLIL representation for module `\edf_scheduler'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/priority_arbiter.v
+Parsing Verilog input from `rtl/priority_arbiter.v' to AST representation.
+Generating RTLIL representation for module `\priority_arbiter'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/scheduler_fsm.v
+Parsing Verilog input from `rtl/scheduler_fsm.v' to AST representation.
+Generating RTLIL representation for module `\scheduler_fsm'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/scheduler_top.v
+Parsing Verilog input from `rtl/scheduler_top.v' to AST representation.
+Generating RTLIL representation for module `\scheduler_top'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/scheduling_policy_selector.v
+Parsing Verilog input from `rtl/scheduling_policy_selector.v' to AST representation.
+Generating RTLIL representation for module `\scheduling_policy_selector'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/system_timer.v
+Parsing Verilog input from `rtl/system_timer.v' to AST representation.
+Generating RTLIL representation for module `\system_timer'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/task_execution_model.v
+Parsing Verilog input from `rtl/task_execution_model.v' to AST representation.
+Generating RTLIL representation for module `\task_execution_model'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/task_register_bank.v
+Parsing Verilog input from `rtl/task_register_bank.v' to AST representation.
+Generating RTLIL representation for module `\task_register_bank'.
+Successfully finished Verilog frontend.
+
+10. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1. Analyzing design hierarchy..
+Top module:  \scheduler_top
+Used module:     \task_execution_model
+Used module:     \scheduler_fsm
+Used module:     \deadline_monitor
+Used module:     \scheduling_policy_selector
+Used module:         \edf_scheduler
+Used module:         \priority_arbiter
+Used module:     \task_register_bank
+Used module:     \system_timer
+
+10.2. Analyzing design hierarchy..
+Top module:  \scheduler_top
+Used module:     \task_execution_model
+Used module:     \scheduler_fsm
+Used module:     \deadline_monitor
+Used module:     \scheduling_policy_selector
+Used module:         \edf_scheduler
+Used module:         \priority_arbiter
+Used module:     \task_register_bank
+Used module:     \system_timer
+Removed 0 unused modules.
+
+11. Executing SYNTH pass.
+
+11.1. Executing HIERARCHY pass (managing design hierarchy).
+
+11.1.1. Analyzing design hierarchy..
+Top module:  \scheduler_top
+Used module:     \task_execution_model
+Used module:     \scheduler_fsm
+Used module:     \deadline_monitor
+Used module:     \scheduling_policy_selector
+Used module:         \edf_scheduler
+Used module:         \priority_arbiter
+Used module:     \task_register_bank
+Used module:     \system_timer
+
+11.1.2. Analyzing design hierarchy..
+Top module:  \scheduler_top
+Used module:     \task_execution_model
+Used module:     \scheduler_fsm
+Used module:     \deadline_monitor
+Used module:     \scheduling_policy_selector
+Used module:         \edf_scheduler
+Used module:         \priority_arbiter
+Used module:     \task_register_bank
+Used module:     \system_timer
+Removed 0 unused modules.
+
+11.2. Executing PROC pass (convert processes to netlists).
+
+11.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+11.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$rtl/task_register_bank.v:60$184 in module task_register_bank.
+Marked 8 switch rules as full_case in process $proc$rtl/task_register_bank.v:40$155 in module task_register_bank.
+Marked 4 switch rules as full_case in process $proc$rtl/task_execution_model.v:13$109 in module task_execution_model.
+Marked 1 switch rules as full_case in process $proc$rtl/system_timer.v:11$107 in module system_timer.
+Marked 3 switch rules as full_case in process $proc$rtl/scheduler_fsm.v:45$84 in module scheduler_fsm.
+Marked 16 switch rules as full_case in process $proc$rtl/priority_arbiter.v:12$55 in module priority_arbiter.
+Marked 16 switch rules as full_case in process $proc$rtl/edf_scheduler.v:12$29 in module edf_scheduler.
+Removed a total of 0 dead cases.
+
+11.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 62 assignments to connections.
+
+11.2.4. Executing PROC_INIT pass (extract init attributes).
+
+11.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+11.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~57 debug messages>
+
+11.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+     1/64: $3$lookahead\valid_mask$183[7:0]$302
+     2/64: $2$bitselwrite$pos$rtl/task_register_bank.v:85$118[2:0]$289
+     3/64: $2$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$301
+     4/64: $2$memwr$\duration_mem$rtl/task_register_bank.v:83$154_DATA[15:0]$300
+     5/64: $2$memwr$\duration_mem$rtl/task_register_bank.v:83$154_ADDR[2:0]$299
+     6/64: $2$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$298
+     7/64: $2$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_DATA[31:0]$297
+     8/64: $2$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_ADDR[2:0]$296
+     9/64: $2$memwr$\priority_mem$rtl/task_register_bank.v:81$152_EN[2:0]$295
+    10/64: $2$memwr$\priority_mem$rtl/task_register_bank.v:81$152_DATA[2:0]$294
+    11/64: $2$memwr$\priority_mem$rtl/task_register_bank.v:81$152_ADDR[2:0]$293
+    12/64: $2$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$292
+    13/64: $2$memwr$\id_mem$rtl/task_register_bank.v:80$151_DATA[7:0]$291
+    14/64: $2$memwr$\id_mem$rtl/task_register_bank.v:80$151_ADDR[2:0]$290
+    15/64: $2$lookahead\valid_mask$183[7:0]$280
+    16/64: $2$bitselwrite$pos$rtl/task_register_bank.v:76$117[2:0]$279
+    17/64: $1\j[31:0]
+    18/64: $1$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$265
+    19/64: $1$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$264
+    20/64: $1$memwr$\priority_mem$rtl/task_register_bank.v:68$148_EN[2:0]$263
+    21/64: $1$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN[7:0]$262
+    22/64: $1$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$261
+    23/64: $1$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$260
+    24/64: $1$memwr$\priority_mem$rtl/task_register_bank.v:68$144_EN[2:0]$259
+    25/64: $1$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN[7:0]$258
+    26/64: $1$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$257
+    27/64: $1$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$256
+    28/64: $1$memwr$\priority_mem$rtl/task_register_bank.v:68$140_EN[2:0]$255
+    29/64: $1$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN[7:0]$254
+    30/64: $1$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$253
+    31/64: $1$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$252
+    32/64: $1$memwr$\priority_mem$rtl/task_register_bank.v:68$136_EN[2:0]$251
+    33/64: $1$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN[7:0]$250
+    34/64: $1$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$249
+    35/64: $1$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$248
+    36/64: $1$memwr$\priority_mem$rtl/task_register_bank.v:68$132_EN[2:0]$247
+    37/64: $1$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN[7:0]$246
+    38/64: $1$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$245
+    39/64: $1$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$244
+    40/64: $1$memwr$\priority_mem$rtl/task_register_bank.v:68$128_EN[2:0]$243
+    41/64: $1$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN[7:0]$242
+    42/64: $1$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$241
+    43/64: $1$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$240
+    44/64: $1$memwr$\priority_mem$rtl/task_register_bank.v:68$124_EN[2:0]$239
+    45/64: $1$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN[7:0]$238
+    46/64: $1$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$237
+    47/64: $1$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$236
+    48/64: $1$memwr$\priority_mem$rtl/task_register_bank.v:68$120_EN[2:0]$235
+    49/64: $1$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN[7:0]$234
+    50/64: $1$lookahead\valid_mask$183[7:0]$278
+    51/64: $1$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$277
+    52/64: $1$memwr$\duration_mem$rtl/task_register_bank.v:83$154_DATA[15:0]$276
+    53/64: $1$memwr$\duration_mem$rtl/task_register_bank.v:83$154_ADDR[2:0]$275
+    54/64: $1$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$274
+    55/64: $1$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_DATA[31:0]$273
+    56/64: $1$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_ADDR[2:0]$272
+    57/64: $1$memwr$\priority_mem$rtl/task_register_bank.v:81$152_EN[2:0]$271
+    58/64: $1$memwr$\priority_mem$rtl/task_register_bank.v:81$152_DATA[2:0]$270
+    59/64: $1$memwr$\priority_mem$rtl/task_register_bank.v:81$152_ADDR[2:0]$269
+    60/64: $1$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$268
+    61/64: $1$memwr$\id_mem$rtl/task_register_bank.v:80$151_DATA[7:0]$267
+    62/64: $1$memwr$\id_mem$rtl/task_register_bank.v:80$151_ADDR[2:0]$266
+    63/64: $1$bitselwrite$pos$rtl/task_register_bank.v:85$118[2:0]$233
+    64/64: $1$bitselwrite$pos$rtl/task_register_bank.v:76$117[2:0]$232
+Creating decoders for process `\task_register_bank.$proc$rtl/task_register_bank.v:40$155'.
+     1/16: $8\free_found[0:0]
+     2/16: $8\free_index[2:0]
+     3/16: $7\free_found[0:0]
+     4/16: $7\free_index[2:0]
+     5/16: $6\free_found[0:0]
+     6/16: $6\free_index[2:0]
+     7/16: $5\free_found[0:0]
+     8/16: $5\free_index[2:0]
+     9/16: $4\free_found[0:0]
+    10/16: $4\free_index[2:0]
+    11/16: $3\free_found[0:0]
+    12/16: $3\free_index[2:0]
+    13/16: $2\free_found[0:0]
+    14/16: $2\free_index[2:0]
+    15/16: $1\free_found[0:0]
+    16/16: $1\free_index[2:0]
+Creating decoders for process `\task_execution_model.$proc$rtl/task_execution_model.v:13$109'.
+     1/3: $0\done[0:0]
+     2/3: $0\busy[0:0]
+     3/3: $0\remaining_cycles[15:0]
+Creating decoders for process `\system_timer.$proc$rtl/system_timer.v:11$107'.
+     1/1: $0\current_time[31:0]
+Creating decoders for process `\scheduler_fsm.$proc$rtl/scheduler_fsm.v:45$84'.
+     1/6: $0\active_index[2:0]
+     2/6: $0\state[2:0]
+     3/6: $0\active_deadline_miss[0:0]
+     4/6: $0\active_duration[15:0]
+     5/6: $0\active_deadline[31:0]
+     6/6: $0\active_task_id[7:0]
+Creating decoders for process `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$55'.
+     1/48: $16\selected_priority[2:0]
+     2/48: $16\selected_index[2:0]
+     3/48: $16\selected_valid[0:0]
+     4/48: $15\selected_priority[2:0]
+     5/48: $15\selected_index[2:0]
+     6/48: $15\selected_valid[0:0]
+     7/48: $14\selected_priority[2:0]
+     8/48: $14\selected_index[2:0]
+     9/48: $14\selected_valid[0:0]
+    10/48: $13\selected_priority[2:0]
+    11/48: $13\selected_index[2:0]
+    12/48: $13\selected_valid[0:0]
+    13/48: $12\selected_priority[2:0]
+    14/48: $12\selected_index[2:0]
+    15/48: $12\selected_valid[0:0]
+    16/48: $11\selected_priority[2:0]
+    17/48: $11\selected_index[2:0]
+    18/48: $11\selected_valid[0:0]
+    19/48: $10\selected_priority[2:0]
+    20/48: $10\selected_index[2:0]
+    21/48: $10\selected_valid[0:0]
+    22/48: $9\selected_priority[2:0]
+    23/48: $9\selected_index[2:0]
+    24/48: $9\selected_valid[0:0]
+    25/48: $8\selected_priority[2:0]
+    26/48: $8\selected_index[2:0]
+    27/48: $8\selected_valid[0:0]
+    28/48: $7\selected_priority[2:0]
+    29/48: $7\selected_index[2:0]
+    30/48: $7\selected_valid[0:0]
+    31/48: $6\selected_priority[2:0]
+    32/48: $6\selected_index[2:0]
+    33/48: $6\selected_valid[0:0]
+    34/48: $5\selected_priority[2:0]
+    35/48: $5\selected_index[2:0]
+    36/48: $5\selected_valid[0:0]
+    37/48: $4\selected_priority[2:0]
+    38/48: $4\selected_index[2:0]
+    39/48: $4\selected_valid[0:0]
+    40/48: $3\selected_priority[2:0]
+    41/48: $3\selected_index[2:0]
+    42/48: $3\selected_valid[0:0]
+    43/48: $2\selected_priority[2:0]
+    44/48: $2\selected_index[2:0]
+    45/48: $2\selected_valid[0:0]
+    46/48: $1\selected_priority[2:0]
+    47/48: $1\selected_index[2:0]
+    48/48: $1\selected_valid[0:0]
+Creating decoders for process `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$29'.
+     1/48: $16\selected_deadline[31:0]
+     2/48: $16\selected_index[2:0]
+     3/48: $16\selected_valid[0:0]
+     4/48: $15\selected_deadline[31:0]
+     5/48: $15\selected_index[2:0]
+     6/48: $15\selected_valid[0:0]
+     7/48: $14\selected_deadline[31:0]
+     8/48: $14\selected_index[2:0]
+     9/48: $14\selected_valid[0:0]
+    10/48: $13\selected_deadline[31:0]
+    11/48: $13\selected_index[2:0]
+    12/48: $13\selected_valid[0:0]
+    13/48: $12\selected_deadline[31:0]
+    14/48: $12\selected_index[2:0]
+    15/48: $12\selected_valid[0:0]
+    16/48: $11\selected_deadline[31:0]
+    17/48: $11\selected_index[2:0]
+    18/48: $11\selected_valid[0:0]
+    19/48: $10\selected_deadline[31:0]
+    20/48: $10\selected_index[2:0]
+    21/48: $10\selected_valid[0:0]
+    22/48: $9\selected_deadline[31:0]
+    23/48: $9\selected_index[2:0]
+    24/48: $9\selected_valid[0:0]
+    25/48: $8\selected_deadline[31:0]
+    26/48: $8\selected_index[2:0]
+    27/48: $8\selected_valid[0:0]
+    28/48: $7\selected_deadline[31:0]
+    29/48: $7\selected_index[2:0]
+    30/48: $7\selected_valid[0:0]
+    31/48: $6\selected_deadline[31:0]
+    32/48: $6\selected_index[2:0]
+    33/48: $6\selected_valid[0:0]
+    34/48: $5\selected_deadline[31:0]
+    35/48: $5\selected_index[2:0]
+    36/48: $5\selected_valid[0:0]
+    37/48: $4\selected_deadline[31:0]
+    38/48: $4\selected_index[2:0]
+    39/48: $4\selected_valid[0:0]
+    40/48: $3\selected_deadline[31:0]
+    41/48: $3\selected_index[2:0]
+    42/48: $3\selected_valid[0:0]
+    43/48: $2\selected_deadline[31:0]
+    44/48: $2\selected_index[2:0]
+    45/48: $2\selected_valid[0:0]
+    46/48: $1\selected_deadline[31:0]
+    47/48: $1\selected_index[2:0]
+    48/48: $1\selected_valid[0:0]
+Creating decoders for process `\deadline_monitor.$proc$rtl/deadline_monitor.v:28$3'.
+
+11.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\task_register_bank.\i' from process `\task_register_bank.$proc$rtl/task_register_bank.v:40$155'.
+No latch inferred for signal `\task_register_bank.\free_index' from process `\task_register_bank.$proc$rtl/task_register_bank.v:40$155'.
+No latch inferred for signal `\task_register_bank.\free_found' from process `\task_register_bank.$proc$rtl/task_register_bank.v:40$155'.
+No latch inferred for signal `\priority_arbiter.\i' from process `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$55'.
+No latch inferred for signal `\priority_arbiter.\selected_valid' from process `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$55'.
+No latch inferred for signal `\priority_arbiter.\selected_index' from process `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$55'.
+No latch inferred for signal `\priority_arbiter.\selected_priority' from process `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$55'.
+No latch inferred for signal `\edf_scheduler.\i' from process `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$29'.
+No latch inferred for signal `\edf_scheduler.\selected_valid' from process `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$29'.
+No latch inferred for signal `\edf_scheduler.\selected_index' from process `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$29'.
+No latch inferred for signal `\edf_scheduler.\selected_deadline' from process `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$29'.
+No latch inferred for signal `\deadline_monitor.\i' from process `\deadline_monitor.$proc$rtl/deadline_monitor.v:28$3'.
+No latch inferred for signal `\deadline_monitor.\miss_count' from process `\deadline_monitor.$proc$rtl/deadline_monitor.v:28$3'.
+
+11.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\task_register_bank.\valid_mask' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1185' with positive edge clock.
+Creating register for signal `\task_register_bank.\j' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1186' with positive edge clock.
+Creating register for signal `\task_register_bank.$bitselwrite$pos$rtl/task_register_bank.v:76$117' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1187' with positive edge clock.
+Creating register for signal `\task_register_bank.$bitselwrite$pos$rtl/task_register_bank.v:85$118' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1188' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1189' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\priority_mem$rtl/task_register_bank.v:68$120_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1190' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1191' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1192' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1193' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\priority_mem$rtl/task_register_bank.v:68$124_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1194' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1195' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1196' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1197' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\priority_mem$rtl/task_register_bank.v:68$128_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1198' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1199' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1200' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1201' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\priority_mem$rtl/task_register_bank.v:68$132_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1202' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1203' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1204' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1205' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\priority_mem$rtl/task_register_bank.v:68$136_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1206' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1207' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1208' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1209' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\priority_mem$rtl/task_register_bank.v:68$140_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1210' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1211' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1212' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1213' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\priority_mem$rtl/task_register_bank.v:68$144_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1214' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1215' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1216' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1217' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\priority_mem$rtl/task_register_bank.v:68$148_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1218' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1219' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1220' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\id_mem$rtl/task_register_bank.v:80$151_ADDR' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1221' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\id_mem$rtl/task_register_bank.v:80$151_DATA' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1222' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1223' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\priority_mem$rtl/task_register_bank.v:81$152_ADDR' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1224' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\priority_mem$rtl/task_register_bank.v:81$152_DATA' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1225' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\priority_mem$rtl/task_register_bank.v:81$152_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1226' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_ADDR' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1227' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_DATA' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1228' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1229' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\duration_mem$rtl/task_register_bank.v:83$154_ADDR' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1230' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\duration_mem$rtl/task_register_bank.v:83$154_DATA' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1231' with positive edge clock.
+Creating register for signal `\task_register_bank.$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1232' with positive edge clock.
+Creating register for signal `\task_register_bank.$lookahead\valid_mask$183' using process `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+  created $dff cell `$procdff$1233' with positive edge clock.
+Creating register for signal `\task_execution_model.\remaining_cycles' using process `\task_execution_model.$proc$rtl/task_execution_model.v:13$109'.
+  created $dff cell `$procdff$1234' with positive edge clock.
+Creating register for signal `\task_execution_model.\busy' using process `\task_execution_model.$proc$rtl/task_execution_model.v:13$109'.
+  created $dff cell `$procdff$1235' with positive edge clock.
+Creating register for signal `\task_execution_model.\done' using process `\task_execution_model.$proc$rtl/task_execution_model.v:13$109'.
+  created $dff cell `$procdff$1236' with positive edge clock.
+Creating register for signal `\system_timer.\current_time' using process `\system_timer.$proc$rtl/system_timer.v:11$107'.
+  created $dff cell `$procdff$1237' with positive edge clock.
+Creating register for signal `\scheduler_fsm.\active_task_id' using process `\scheduler_fsm.$proc$rtl/scheduler_fsm.v:45$84'.
+  created $dff cell `$procdff$1238' with positive edge clock.
+Creating register for signal `\scheduler_fsm.\active_deadline' using process `\scheduler_fsm.$proc$rtl/scheduler_fsm.v:45$84'.
+  created $dff cell `$procdff$1239' with positive edge clock.
+Creating register for signal `\scheduler_fsm.\active_duration' using process `\scheduler_fsm.$proc$rtl/scheduler_fsm.v:45$84'.
+  created $dff cell `$procdff$1240' with positive edge clock.
+Creating register for signal `\scheduler_fsm.\active_deadline_miss' using process `\scheduler_fsm.$proc$rtl/scheduler_fsm.v:45$84'.
+  created $dff cell `$procdff$1241' with positive edge clock.
+Creating register for signal `\scheduler_fsm.\state' using process `\scheduler_fsm.$proc$rtl/scheduler_fsm.v:45$84'.
+  created $dff cell `$procdff$1242' with positive edge clock.
+Creating register for signal `\scheduler_fsm.\active_index' using process `\scheduler_fsm.$proc$rtl/scheduler_fsm.v:45$84'.
+  created $dff cell `$procdff$1243' with positive edge clock.
+
+11.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+11.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+Removing empty process `task_register_bank.$proc$rtl/task_register_bank.v:60$184'.
+Found and cleaned up 8 empty switches in `\task_register_bank.$proc$rtl/task_register_bank.v:40$155'.
+Removing empty process `task_register_bank.$proc$rtl/task_register_bank.v:40$155'.
+Found and cleaned up 5 empty switches in `\task_execution_model.$proc$rtl/task_execution_model.v:13$109'.
+Removing empty process `task_execution_model.$proc$rtl/task_execution_model.v:13$109'.
+Found and cleaned up 2 empty switches in `\system_timer.$proc$rtl/system_timer.v:11$107'.
+Removing empty process `system_timer.$proc$rtl/system_timer.v:11$107'.
+Found and cleaned up 7 empty switches in `\scheduler_fsm.$proc$rtl/scheduler_fsm.v:45$84'.
+Removing empty process `scheduler_fsm.$proc$rtl/scheduler_fsm.v:45$84'.
+Found and cleaned up 16 empty switches in `\priority_arbiter.$proc$rtl/priority_arbiter.v:12$55'.
+Removing empty process `priority_arbiter.$proc$rtl/priority_arbiter.v:12$55'.
+Found and cleaned up 16 empty switches in `\edf_scheduler.$proc$rtl/edf_scheduler.v:12$29'.
+Removing empty process `edf_scheduler.$proc$rtl/edf_scheduler.v:12$29'.
+Removing empty process `deadline_monitor.$proc$rtl/deadline_monitor.v:28$3'.
+Cleaned up 57 empty switches.
+
+11.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module task_register_bank.
+<suppressed ~4 debug messages>
+Optimizing module task_execution_model.
+<suppressed ~1 debug messages>
+Optimizing module system_timer.
+Optimizing module scheduling_policy_selector.
+Optimizing module scheduler_top.
+Optimizing module scheduler_fsm.
+<suppressed ~3 debug messages>
+Optimizing module priority_arbiter.
+<suppressed ~4 debug messages>
+Optimizing module edf_scheduler.
+<suppressed ~4 debug messages>
+Optimizing module deadline_monitor.
+
+11.3. Executing CHECK pass (checking for obvious problems).
+Checking module task_register_bank...
+Checking module task_execution_model...
+Checking module system_timer...
+Checking module scheduling_policy_selector...
+Checking module scheduler_top...
+Checking module scheduler_fsm...
+Checking module priority_arbiter...
+Checking module edf_scheduler...
+Checking module deadline_monitor...
+Found and reported 0 problems.
+
+11.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module task_register_bank.
+Deleting now unused module task_execution_model.
+Deleting now unused module system_timer.
+Deleting now unused module scheduling_policy_selector.
+Deleting now unused module scheduler_fsm.
+Deleting now unused module priority_arbiter.
+Deleting now unused module edf_scheduler.
+Deleting now unused module deadline_monitor.
+<suppressed ~8 debug messages>
+
+11.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+<suppressed ~14 debug messages>
+
+11.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 64 unused cells and 665 unused wires.
+<suppressed ~75 debug messages>
+
+11.7. Executing CHECK pass (checking for obvious problems).
+Checking module scheduler_top...
+Found and reported 0 problems.
+
+11.8. Executing OPT pass (performing simple optimizations).
+
+11.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+
+11.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 484 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Computing hashes of 470 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Computing hashes of 469 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+11.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\execution_unit.$procmux$646: \execution_unit.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\execution_unit.$procmux$644: \execution_unit.busy -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$953.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$948.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$959.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$933.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$927.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$921.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$906.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$900.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$894.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$879.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$873.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$867.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$852.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$846.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$840.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$825.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$819.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$813.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$798.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$792.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$786.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$771.
+    dead port 2/2 on $mux $flatten\policy_unit.\priority_unit.$procmux$765.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1168.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1163.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1174.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1148.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1142.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1136.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1121.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1115.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1109.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1094.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1088.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1082.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1067.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1061.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1055.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1040.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1034.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1028.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1013.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1007.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$1001.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$986.
+    dead port 2/2 on $mux $flatten\policy_unit.\edf_unit.$procmux$980.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$346.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$358.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$364.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$370.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$376.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$382.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$388.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$394.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$400.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$406.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$412.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$418.
+    dead port 1/2 on $mux $flatten\task_bank.$procmux$424.
+Removed 59 multiplexer ports.
+<suppressed ~605 debug messages>
+
+11.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$355:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\task_bank.$procmux$355_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$procmux$355_Y [0]
+      New connections: $flatten\task_bank.$procmux$355_Y [15:1] = { $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] $flatten\task_bank.$procmux$355_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$373:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\task_bank.$procmux$373_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$procmux$373_Y [0]
+      New connections: $flatten\task_bank.$procmux$373_Y [31:1] = { $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] $flatten\task_bank.$procmux$373_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$391:
+      Old ports: A=3'000, B=3'111, Y=$flatten\task_bank.$procmux$391_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$procmux$391_Y [0]
+      New connections: $flatten\task_bank.$procmux$391_Y [2:1] = { $flatten\task_bank.$procmux$391_Y [0] $flatten\task_bank.$procmux$391_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$409:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\task_bank.$procmux$409_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$procmux$409_Y [0]
+      New connections: $flatten\task_bank.$procmux$409_Y [7:1] = { $flatten\task_bank.$procmux$409_Y [0] $flatten\task_bank.$procmux$409_Y [0] $flatten\task_bank.$procmux$409_Y [0] $flatten\task_bank.$procmux$409_Y [0] $flatten\task_bank.$procmux$409_Y [0] $flatten\task_bank.$procmux$409_Y [0] $flatten\task_bank.$procmux$409_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$442:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0]
+      New connections: $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [15:1] = { $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$150_EN[15:0]$218 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$445:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0]
+      New connections: $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [31:1] = { $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$149_EN[31:0]$217 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$448:
+      Old ports: A=3'000, B=3'111, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$148_EN[2:0]$216
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$148_EN[2:0]$216 [0]
+      New connections: $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$148_EN[2:0]$216 [2:1] = { $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$148_EN[2:0]$216 [0] $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$148_EN[2:0]$216 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$451:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN[7:0]$215
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN[7:0]$215 [0]
+      New connections: $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN[7:0]$215 [7:1] = { $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN[7:0]$215 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN[7:0]$215 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN[7:0]$215 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN[7:0]$215 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN[7:0]$215 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN[7:0]$215 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$147_EN[7:0]$215 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$454:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0]
+      New connections: $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [15:1] = { $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$146_EN[15:0]$214 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$457:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0]
+      New connections: $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [31:1] = { $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$145_EN[31:0]$213 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$460:
+      Old ports: A=3'000, B=3'111, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$144_EN[2:0]$212
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$144_EN[2:0]$212 [0]
+      New connections: $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$144_EN[2:0]$212 [2:1] = { $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$144_EN[2:0]$212 [0] $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$144_EN[2:0]$212 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$463:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN[7:0]$211
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN[7:0]$211 [0]
+      New connections: $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN[7:0]$211 [7:1] = { $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN[7:0]$211 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN[7:0]$211 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN[7:0]$211 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN[7:0]$211 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN[7:0]$211 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN[7:0]$211 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$143_EN[7:0]$211 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$466:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0]
+      New connections: $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [15:1] = { $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$142_EN[15:0]$210 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$469:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0]
+      New connections: $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [31:1] = { $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$141_EN[31:0]$209 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$472:
+      Old ports: A=3'000, B=3'111, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$140_EN[2:0]$208
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$140_EN[2:0]$208 [0]
+      New connections: $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$140_EN[2:0]$208 [2:1] = { $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$140_EN[2:0]$208 [0] $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$140_EN[2:0]$208 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$475:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN[7:0]$207
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN[7:0]$207 [0]
+      New connections: $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN[7:0]$207 [7:1] = { $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN[7:0]$207 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN[7:0]$207 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN[7:0]$207 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN[7:0]$207 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN[7:0]$207 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN[7:0]$207 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$139_EN[7:0]$207 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$478:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0]
+      New connections: $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [15:1] = { $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$138_EN[15:0]$206 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$481:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0]
+      New connections: $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [31:1] = { $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$137_EN[31:0]$205 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$484:
+      Old ports: A=3'000, B=3'111, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$136_EN[2:0]$204
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$136_EN[2:0]$204 [0]
+      New connections: $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$136_EN[2:0]$204 [2:1] = { $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$136_EN[2:0]$204 [0] $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$136_EN[2:0]$204 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$487:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN[7:0]$203
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN[7:0]$203 [0]
+      New connections: $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN[7:0]$203 [7:1] = { $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN[7:0]$203 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN[7:0]$203 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN[7:0]$203 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN[7:0]$203 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN[7:0]$203 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN[7:0]$203 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$135_EN[7:0]$203 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$490:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0]
+      New connections: $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [15:1] = { $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$134_EN[15:0]$202 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$493:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0]
+      New connections: $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [31:1] = { $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$133_EN[31:0]$201 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$496:
+      Old ports: A=3'000, B=3'111, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$132_EN[2:0]$200
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$132_EN[2:0]$200 [0]
+      New connections: $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$132_EN[2:0]$200 [2:1] = { $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$132_EN[2:0]$200 [0] $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$132_EN[2:0]$200 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$499:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN[7:0]$199
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN[7:0]$199 [0]
+      New connections: $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN[7:0]$199 [7:1] = { $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN[7:0]$199 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN[7:0]$199 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN[7:0]$199 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN[7:0]$199 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN[7:0]$199 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN[7:0]$199 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$131_EN[7:0]$199 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$502:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0]
+      New connections: $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [15:1] = { $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$130_EN[15:0]$198 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$505:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0]
+      New connections: $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [31:1] = { $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$129_EN[31:0]$197 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$508:
+      Old ports: A=3'000, B=3'111, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$128_EN[2:0]$196
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$128_EN[2:0]$196 [0]
+      New connections: $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$128_EN[2:0]$196 [2:1] = { $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$128_EN[2:0]$196 [0] $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$128_EN[2:0]$196 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$511:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN[7:0]$195
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN[7:0]$195 [0]
+      New connections: $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN[7:0]$195 [7:1] = { $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN[7:0]$195 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN[7:0]$195 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN[7:0]$195 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN[7:0]$195 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN[7:0]$195 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN[7:0]$195 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$127_EN[7:0]$195 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$514:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0]
+      New connections: $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [15:1] = { $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$126_EN[15:0]$194 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$517:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0]
+      New connections: $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [31:1] = { $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$125_EN[31:0]$193 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$520:
+      Old ports: A=3'000, B=3'111, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$124_EN[2:0]$192
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$124_EN[2:0]$192 [0]
+      New connections: $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$124_EN[2:0]$192 [2:1] = { $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$124_EN[2:0]$192 [0] $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$124_EN[2:0]$192 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$523:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN[7:0]$191
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN[7:0]$191 [0]
+      New connections: $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN[7:0]$191 [7:1] = { $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN[7:0]$191 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN[7:0]$191 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN[7:0]$191 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN[7:0]$191 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN[7:0]$191 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN[7:0]$191 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$123_EN[7:0]$191 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$526:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0]
+      New connections: $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [15:1] = { $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:70$122_EN[15:0]$190 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$529:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0]
+      New connections: $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [31:1] = { $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:69$121_EN[31:0]$189 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$532:
+      Old ports: A=3'000, B=3'111, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$120_EN[2:0]$188
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$120_EN[2:0]$188 [0]
+      New connections: $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$120_EN[2:0]$188 [2:1] = { $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$120_EN[2:0]$188 [0] $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:68$120_EN[2:0]$188 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$535:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN[7:0]$187
+      New ports: A=1'0, B=1'1, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN[7:0]$187 [0]
+      New connections: $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN[7:0]$187 [7:1] = { $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN[7:0]$187 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN[7:0]$187 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN[7:0]$187 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN[7:0]$187 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN[7:0]$187 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN[7:0]$187 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:67$119_EN[7:0]$187 [0] }
+  Optimizing cells in module \scheduler_top.
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$541:
+      Old ports: A=$flatten\task_bank.$2$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$301, B=16'0000000000000000, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230
+      New ports: A=$flatten\task_bank.$procmux$355_Y [0], B=1'0, Y=$flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0]
+      New connections: $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [15:1] = { $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] $flatten\task_bank.$0$memwr$\duration_mem$rtl/task_register_bank.v:83$154_EN[15:0]$230 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$550:
+      Old ports: A=$flatten\task_bank.$2$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$298, B=0, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227
+      New ports: A=$flatten\task_bank.$procmux$373_Y [0], B=1'0, Y=$flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0]
+      New connections: $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [31:1] = { $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] $flatten\task_bank.$0$memwr$\deadline_mem$rtl/task_register_bank.v:82$153_EN[31:0]$227 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$559:
+      Old ports: A=$flatten\task_bank.$2$memwr$\priority_mem$rtl/task_register_bank.v:81$152_EN[2:0]$295, B=3'000, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:81$152_EN[2:0]$224
+      New ports: A=$flatten\task_bank.$procmux$391_Y [0], B=1'0, Y=$flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:81$152_EN[2:0]$224 [0]
+      New connections: $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:81$152_EN[2:0]$224 [2:1] = { $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:81$152_EN[2:0]$224 [0] $flatten\task_bank.$0$memwr$\priority_mem$rtl/task_register_bank.v:81$152_EN[2:0]$224 [0] }
+    Consolidated identical input bits for $mux cell $flatten\task_bank.$procmux$568:
+      Old ports: A=$flatten\task_bank.$2$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$292, B=8'00000000, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$221
+      New ports: A=$flatten\task_bank.$procmux$409_Y [0], B=1'0, Y=$flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$221 [0]
+      New connections: $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$221 [7:1] = { $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$221 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$221 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$221 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$221 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$221 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$221 [0] $flatten\task_bank.$0$memwr$\id_mem$rtl/task_register_bank.v:80$151_EN[7:0]$221 [0] }
+  Optimizing cells in module \scheduler_top.
+Performed a total of 40 changes.
+
+11.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 410 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Computing hashes of 370 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Computing hashes of 363 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+<suppressed ~141 debug messages>
+Removed a total of 47 cells.
+
+11.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 0 unused cells and 120 unused wires.
+<suppressed ~1 debug messages>
+
+11.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+<suppressed ~1 debug messages>
+
+11.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~486 debug messages>
+
+11.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+    New ctrl vector for $pmux cell $flatten\control_unit.$procmux$706: { $auto$opt_reduce.cc:135:opt_pmux$1289 $flatten\control_unit.$procmux$681_CMP $flatten\control_unit.$procmux$698_CMP }
+  Optimizing cells in module \scheduler_top.
+Performed a total of 1 changes.
+
+11.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 363 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+11.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+
+11.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~485 debug messages>
+
+11.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+Performed a total of 0 changes.
+
+11.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 363 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+
+11.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+
+11.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+11.9. Executing FSM pass (extract and optimize FSM).
+
+11.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking scheduler_top.control_unit.active_index as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking scheduler_top.control_unit.state as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+11.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+11.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+11.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+
+11.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+11.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+11.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+11.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+11.10. Executing OPT pass (performing simple optimizations).
+
+11.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+
+11.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 363 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~485 debug messages>
+
+11.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+Performed a total of 0 changes.
+
+11.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 363 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\timer_unit.$procdff$1237 ($dff) from module scheduler_top (D = $flatten\timer_unit.$add$rtl/system_timer.v:15$108_Y, Q = \timer_unit.current_time, rval = 0).
+Adding SRST signal on $flatten\execution_unit.$procdff$1234 ($dff) from module scheduler_top (D = $flatten\execution_unit.$procmux$663_Y, Q = \execution_unit.remaining_cycles, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1291 ($sdff) from module scheduler_top (D = $flatten\execution_unit.$procmux$663_Y, Q = \execution_unit.remaining_cycles).
+Adding SRST signal on $flatten\execution_unit.$procdff$1235 ($dff) from module scheduler_top (D = $flatten\execution_unit.$procmux$652_Y, Q = \execution_unit.busy, rval = 1'0).
+Adding SRST signal on $flatten\execution_unit.$procdff$1236 ($dff) from module scheduler_top (D = $flatten\execution_unit.$procmux$638_Y, Q = \execution_unit.done, rval = 1'0).
+Adding SRST signal on $flatten\control_unit.$procdff$1243 ($dff) from module scheduler_top (D = $flatten\control_unit.$procmux$680_Y, Q = \control_unit.active_index, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1297 ($sdff) from module scheduler_top (D = \control_unit.selected_index, Q = \control_unit.active_index).
+Adding SRST signal on $flatten\control_unit.$procdff$1242 ($dff) from module scheduler_top (D = $flatten\control_unit.$procmux$689_Y, Q = \control_unit.state, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1301 ($sdff) from module scheduler_top (D = $flatten\control_unit.$procmux$689_Y, Q = \control_unit.state).
+Adding SRST signal on $flatten\task_bank.$procdff$1185 ($dff) from module scheduler_top (D = $flatten\task_bank.$3$lookahead\valid_mask$183[7:0]$302, Q = \task_bank.valid_mask, rval = 8'00000000).
+Adding SRST signal on $flatten\control_unit.$procdff$1241 ($dff) from module scheduler_top (D = $flatten\control_unit.$procmux$706_Y, Q = \control_unit.active_deadline_miss, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1310 ($sdff) from module scheduler_top (D = $flatten\control_unit.$procmux$706_Y, Q = \control_unit.active_deadline_miss).
+Adding SRST signal on $flatten\control_unit.$procdff$1240 ($dff) from module scheduler_top (D = $flatten\control_unit.$procmux$726_Y, Q = \control_unit.active_duration, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1320 ($sdff) from module scheduler_top (D = $flatten\control_unit.$shiftx$rtl/scheduler_fsm.v:82$93_Y, Q = \control_unit.active_duration).
+Adding SRST signal on $flatten\control_unit.$procdff$1239 ($dff) from module scheduler_top (D = $flatten\control_unit.$procmux$738_Y, Q = \control_unit.active_deadline, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1324 ($sdff) from module scheduler_top (D = $flatten\control_unit.$shiftx$rtl/scheduler_fsm.v:79$90_Y, Q = \control_unit.active_deadline).
+Adding SRST signal on $flatten\control_unit.$procdff$1238 ($dff) from module scheduler_top (D = $flatten\control_unit.$procmux$750_Y, Q = \control_unit.active_task_id, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1328 ($sdff) from module scheduler_top (D = $flatten\control_unit.$shiftx$rtl/scheduler_fsm.v:76$87_Y, Q = \control_unit.active_task_id).
+
+11.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 19 unused cells and 19 unused wires.
+<suppressed ~20 debug messages>
+
+11.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+<suppressed ~2 debug messages>
+
+11.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~461 debug messages>
+
+11.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+Performed a total of 0 changes.
+
+11.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 356 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Computing hashes of 353 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+11.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+11.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+
+11.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~461 debug messages>
+
+11.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+Performed a total of 0 changes.
+
+11.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 353 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+
+11.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+
+11.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+11.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\id_mem$rtl/task_register_bank.v:98$310 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\priority_mem$rtl/task_register_bank.v:101$311 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\deadline_mem$rtl/task_register_bank.v:104$312 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\duration_mem$rtl/task_register_bank.v:107$313 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\id_mem$rtl/task_register_bank.v:98$314 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\priority_mem$rtl/task_register_bank.v:101$315 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\deadline_mem$rtl/task_register_bank.v:104$316 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\duration_mem$rtl/task_register_bank.v:107$317 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\id_mem$rtl/task_register_bank.v:98$318 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\priority_mem$rtl/task_register_bank.v:101$319 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\deadline_mem$rtl/task_register_bank.v:104$320 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\duration_mem$rtl/task_register_bank.v:107$321 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\id_mem$rtl/task_register_bank.v:98$322 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\priority_mem$rtl/task_register_bank.v:101$323 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\deadline_mem$rtl/task_register_bank.v:104$324 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\duration_mem$rtl/task_register_bank.v:107$325 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\id_mem$rtl/task_register_bank.v:98$326 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\priority_mem$rtl/task_register_bank.v:101$327 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\deadline_mem$rtl/task_register_bank.v:104$328 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\duration_mem$rtl/task_register_bank.v:107$329 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\id_mem$rtl/task_register_bank.v:98$330 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\priority_mem$rtl/task_register_bank.v:101$331 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\deadline_mem$rtl/task_register_bank.v:104$332 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\duration_mem$rtl/task_register_bank.v:107$333 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\id_mem$rtl/task_register_bank.v:98$334 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\priority_mem$rtl/task_register_bank.v:101$335 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\deadline_mem$rtl/task_register_bank.v:104$336 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\duration_mem$rtl/task_register_bank.v:107$337 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\id_mem$rtl/task_register_bank.v:98$338 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\priority_mem$rtl/task_register_bank.v:101$339 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\deadline_mem$rtl/task_register_bank.v:104$340 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory read port scheduler_top.$flatten\task_bank.$memrd$\duration_mem$rtl/task_register_bank.v:107$341 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1244 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1245 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1246 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1247 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1248 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1249 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1250 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1251 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1252 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1253 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1254 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1255 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1256 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1257 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1258 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1259 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1260 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1261 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1262 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1263 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1264 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1265 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1266 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1267 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1268 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1269 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1270 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1271 (task_bank.duration_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1272 (task_bank.id_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1273 (task_bank.priority_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1274 (task_bank.deadline_mem).
+Removed top 29 address bits (of 32) from memory init port scheduler_top.$flatten\task_bank.$auto$proc_memwr.cc:45:proc_memwr$1275 (task_bank.duration_mem).
+Removed top 1 bits (of 2) from port B of cell scheduler_top.$auto$opt_dff.cc:235:make_patterns_logic$1317 ($ne).
+Removed top 1 bits (of 2) from port B of cell scheduler_top.$auto$opt_dff.cc:235:make_patterns_logic$1315 ($ne).
+Removed top 1 bits (of 2) from port B of cell scheduler_top.$auto$opt_dff.cc:235:make_patterns_logic$1306 ($ne).
+Removed top 1 bits (of 2) from port B of cell scheduler_top.$auto$opt_dff.cc:235:make_patterns_logic$1304 ($ne).
+Removed top 2 bits (of 3) from mux cell scheduler_top.$flatten\task_bank.$procmux$622 ($mux).
+Removed top 1 bits (of 3) from mux cell scheduler_top.$flatten\task_bank.$procmux$616 ($mux).
+Removed top 1 bits (of 3) from mux cell scheduler_top.$flatten\task_bank.$procmux$610 ($mux).
+Converting cell scheduler_top.$flatten\task_bank.$neg$rtl/task_register_bank.v:85$303 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell scheduler_top.$flatten\task_bank.$neg$rtl/task_register_bank.v:85$303 ($neg).
+Converting cell scheduler_top.$flatten\task_bank.$neg$rtl/task_register_bank.v:76$281 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell scheduler_top.$flatten\task_bank.$neg$rtl/task_register_bank.v:76$281 ($neg).
+Removed top 2 bits (of 3) from mux cell scheduler_top.$flatten\policy_unit.\edf_unit.$procmux$1140 ($mux).
+Removed top 2 bits (of 3) from mux cell scheduler_top.$flatten\policy_unit.\edf_unit.$procmux$1154 ($mux).
+Removed top 2 bits (of 3) from mux cell scheduler_top.$flatten\policy_unit.\priority_unit.$procmux$925 ($mux).
+Removed top 2 bits (of 3) from mux cell scheduler_top.$flatten\policy_unit.\priority_unit.$procmux$939 ($mux).
+Removed top 3 bits (of 4) from port A of cell scheduler_top.$flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$5 ($add).
+Removed top 2 bits (of 4) from port Y of cell scheduler_top.$flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$5 ($add).
+Removed top 2 bits (of 3) from port B of cell scheduler_top.$flatten\control_unit.$procmux$751_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell scheduler_top.$flatten\control_unit.$procmux$710_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell scheduler_top.$flatten\control_unit.$procmux$707_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell scheduler_top.$flatten\control_unit.$procmux$693 ($mux).
+Removed top 23 bits (of 32) from port B of cell scheduler_top.$flatten\control_unit.$shiftx$rtl/scheduler_fsm.v:86$96 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell scheduler_top.$flatten\control_unit.$shiftx$rtl/scheduler_fsm.v:82$93 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell scheduler_top.$flatten\control_unit.$shiftx$rtl/scheduler_fsm.v:76$87 ($shiftx).
+Removed top 15 bits (of 16) from port B of cell scheduler_top.$flatten\execution_unit.$eq$rtl/task_execution_model.v:38$113 ($eq).
+Removed top 1 bits (of 3) from wire scheduler_top.$flatten\task_bank.$4\free_index[2:0].
+Removed top 1 bits (of 3) from wire scheduler_top.$flatten\task_bank.$3\free_index[2:0].
+Removed top 2 bits (of 3) from wire scheduler_top.$flatten\task_bank.$2\free_index[2:0].
+Removed top 2 bits (of 3) from wire scheduler_top.$flatten\policy_unit.\edf_unit.$4\selected_index[2:0].
+Removed top 2 bits (of 4) from wire scheduler_top.$flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$5_Y.
+Removed top 2 bits (of 3) from wire scheduler_top.$flatten\policy_unit.\edf_unit.$3\selected_index[2:0].
+Removed top 2 bits (of 3) from wire scheduler_top.$flatten\policy_unit.\priority_unit.$4\selected_index[2:0].
+Removed top 1 bits (of 3) from wire scheduler_top.$flatten\control_unit.$procmux$693_Y.
+Removed top 2 bits (of 3) from wire scheduler_top.$flatten\policy_unit.\priority_unit.$3\selected_index[2:0].
+
+11.12. Executing PEEPOPT pass (run peephole optimizers).
+
+11.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+11.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module scheduler_top:
+  creating $macc model for $flatten\task_bank.$neg$rtl/task_register_bank.v:76$281 ($neg).
+  creating $macc model for $flatten\task_bank.$neg$rtl/task_register_bank.v:85$303 ($neg).
+  creating $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$10 ($add).
+  creating $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$11 ($add).
+  creating $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$5 ($add).
+  creating $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$6 ($add).
+  creating $macc model for $flatten\execution_unit.$sub$rtl/task_execution_model.v:47$114 ($sub).
+  creating $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$7 ($add).
+  creating $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$8 ($add).
+  creating $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$9 ($add).
+  creating $macc model for $flatten\timer_unit.$add$rtl/system_timer.v:15$108 ($add).
+  merging $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$8 into $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$9.
+  merging $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$7 into $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$9.
+  merging $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$6 into $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$9.
+  merging $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$10 into $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$11.
+  merging $macc model for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$9 into $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$11.
+  creating $alu model for $macc $flatten\execution_unit.$sub$rtl/task_execution_model.v:47$114.
+  creating $alu model for $macc $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$5.
+  creating $alu model for $macc $flatten\timer_unit.$add$rtl/system_timer.v:15$108.
+  creating $alu model for $macc $flatten\task_bank.$neg$rtl/task_register_bank.v:85$303.
+  creating $alu model for $macc $flatten\task_bank.$neg$rtl/task_register_bank.v:76$281.
+  creating $macc cell for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$11: $auto$alumacc.cc:382:replace_macc$1341
+  creating $alu model for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$14 ($gt): new $alu
+  creating $alu model for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$16 ($gt): new $alu
+  creating $alu model for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$18 ($gt): new $alu
+  creating $alu model for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$52 ($lt): new $alu
+  creating $alu model for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$49 ($lt): new $alu
+  creating $alu model for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$46 ($lt): new $alu
+  creating $alu model for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$43 ($lt): new $alu
+  creating $alu model for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$40 ($lt): new $alu
+  creating $alu model for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$37 ($lt): new $alu
+  creating $alu model for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$34 ($lt): new $alu
+  creating $alu model for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$20 ($gt): new $alu
+  creating $alu model for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$12 ($gt): new $alu
+  creating $alu model for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$22 ($gt): new $alu
+  creating $alu model for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$26 ($gt): new $alu
+  creating $alu model for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$24 ($gt): new $alu
+  creating $alu model for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$78 ($gt): new $alu
+  creating $alu model for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$75 ($gt): new $alu
+  creating $alu model for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$72 ($gt): new $alu
+  creating $alu model for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$66 ($gt): new $alu
+  creating $alu model for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$63 ($gt): new $alu
+  creating $alu model for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$60 ($gt): new $alu
+  creating $alu model for $flatten\control_unit.$gt$rtl/scheduler_fsm.v:107$99 ($gt): new $alu
+  creating $alu model for $flatten\control_unit.$gt$rtl/scheduler_fsm.v:85$97 ($gt): new $alu
+  creating $alu model for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$69 ($gt): new $alu
+  creating $alu model for $flatten\execution_unit.$eq$rtl/task_execution_model.v:38$113 ($eq): merged with $flatten\execution_unit.$sub$rtl/task_execution_model.v:47$114.
+  creating $alu cell for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$69: $auto$alumacc.cc:512:replace_alu$1366
+  creating $alu cell for $flatten\control_unit.$gt$rtl/scheduler_fsm.v:85$97: $auto$alumacc.cc:512:replace_alu$1377
+  creating $alu cell for $flatten\control_unit.$gt$rtl/scheduler_fsm.v:107$99: $auto$alumacc.cc:512:replace_alu$1388
+  creating $alu cell for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$60: $auto$alumacc.cc:512:replace_alu$1399
+  creating $alu cell for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$63: $auto$alumacc.cc:512:replace_alu$1410
+  creating $alu cell for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$66: $auto$alumacc.cc:512:replace_alu$1421
+  creating $alu cell for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$72: $auto$alumacc.cc:512:replace_alu$1432
+  creating $alu cell for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$75: $auto$alumacc.cc:512:replace_alu$1443
+  creating $alu cell for $flatten\policy_unit.\priority_unit.$gt$rtl/priority_arbiter.v:23$78: $auto$alumacc.cc:512:replace_alu$1454
+  creating $alu cell for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$24: $auto$alumacc.cc:512:replace_alu$1465
+  creating $alu cell for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$26: $auto$alumacc.cc:512:replace_alu$1476
+  creating $alu cell for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$22: $auto$alumacc.cc:512:replace_alu$1487
+  creating $alu cell for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$12: $auto$alumacc.cc:512:replace_alu$1498
+  creating $alu cell for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$20: $auto$alumacc.cc:512:replace_alu$1509
+  creating $alu cell for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$34: $auto$alumacc.cc:512:replace_alu$1520
+  creating $alu cell for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$37: $auto$alumacc.cc:512:replace_alu$1525
+  creating $alu cell for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$40: $auto$alumacc.cc:512:replace_alu$1530
+  creating $alu cell for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$43: $auto$alumacc.cc:512:replace_alu$1535
+  creating $alu cell for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$46: $auto$alumacc.cc:512:replace_alu$1540
+  creating $alu cell for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$49: $auto$alumacc.cc:512:replace_alu$1545
+  creating $alu cell for $flatten\policy_unit.\edf_unit.$lt$rtl/edf_scheduler.v:23$52: $auto$alumacc.cc:512:replace_alu$1550
+  creating $alu cell for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$18: $auto$alumacc.cc:512:replace_alu$1555
+  creating $alu cell for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$16: $auto$alumacc.cc:512:replace_alu$1566
+  creating $alu cell for $flatten\monitor_unit.$gt$rtl/deadline_monitor.v:19$14: $auto$alumacc.cc:512:replace_alu$1577
+  creating $alu cell for $flatten\task_bank.$neg$rtl/task_register_bank.v:76$281: $auto$alumacc.cc:512:replace_alu$1588
+  creating $alu cell for $flatten\task_bank.$neg$rtl/task_register_bank.v:85$303: $auto$alumacc.cc:512:replace_alu$1591
+  creating $alu cell for $flatten\timer_unit.$add$rtl/system_timer.v:15$108: $auto$alumacc.cc:512:replace_alu$1594
+  creating $alu cell for $flatten\monitor_unit.$add$rtl/deadline_monitor.v:33$5: $auto$alumacc.cc:512:replace_alu$1597
+  creating $alu cell for $flatten\execution_unit.$sub$rtl/task_execution_model.v:47$114, $flatten\execution_unit.$eq$rtl/task_execution_model.v:38$113: $auto$alumacc.cc:512:replace_alu$1600
+  created 29 $alu and 1 $macc cells.
+
+11.15. Executing SHARE pass (SAT-based resource sharing).
+
+11.16. Executing OPT pass (performing simple optimizations).
+
+11.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+<suppressed ~1 debug messages>
+
+11.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 428 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~461 debug messages>
+
+11.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+Performed a total of 0 changes.
+
+11.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 428 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 5 unused cells and 30 unused wires.
+<suppressed ~6 debug messages>
+
+11.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+
+11.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~461 debug messages>
+
+11.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+Performed a total of 0 changes.
+
+11.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 423 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+
+11.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+
+11.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+11.17. Executing MEMORY pass.
+
+11.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+11.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 112 transformations.
+
+11.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing scheduler_top.task_bank.id_mem write port 0.
+  Analyzing scheduler_top.task_bank.id_mem write port 1.
+  Analyzing scheduler_top.task_bank.id_mem write port 2.
+  Analyzing scheduler_top.task_bank.id_mem write port 3.
+  Analyzing scheduler_top.task_bank.id_mem write port 4.
+  Analyzing scheduler_top.task_bank.id_mem write port 5.
+  Analyzing scheduler_top.task_bank.id_mem write port 6.
+  Analyzing scheduler_top.task_bank.id_mem write port 7.
+  Analyzing scheduler_top.task_bank.id_mem write port 8.
+  Analyzing scheduler_top.task_bank.priority_mem write port 0.
+  Analyzing scheduler_top.task_bank.priority_mem write port 1.
+  Analyzing scheduler_top.task_bank.priority_mem write port 2.
+  Analyzing scheduler_top.task_bank.priority_mem write port 3.
+  Analyzing scheduler_top.task_bank.priority_mem write port 4.
+  Analyzing scheduler_top.task_bank.priority_mem write port 5.
+  Analyzing scheduler_top.task_bank.priority_mem write port 6.
+  Analyzing scheduler_top.task_bank.priority_mem write port 7.
+  Analyzing scheduler_top.task_bank.priority_mem write port 8.
+  Analyzing scheduler_top.task_bank.deadline_mem write port 0.
+  Analyzing scheduler_top.task_bank.deadline_mem write port 1.
+  Analyzing scheduler_top.task_bank.deadline_mem write port 2.
+  Analyzing scheduler_top.task_bank.deadline_mem write port 3.
+  Analyzing scheduler_top.task_bank.deadline_mem write port 4.
+  Analyzing scheduler_top.task_bank.deadline_mem write port 5.
+  Analyzing scheduler_top.task_bank.deadline_mem write port 6.
+  Analyzing scheduler_top.task_bank.deadline_mem write port 7.
+  Analyzing scheduler_top.task_bank.deadline_mem write port 8.
+  Analyzing scheduler_top.task_bank.duration_mem write port 0.
+  Analyzing scheduler_top.task_bank.duration_mem write port 1.
+  Analyzing scheduler_top.task_bank.duration_mem write port 2.
+  Analyzing scheduler_top.task_bank.duration_mem write port 3.
+  Analyzing scheduler_top.task_bank.duration_mem write port 4.
+  Analyzing scheduler_top.task_bank.duration_mem write port 5.
+  Analyzing scheduler_top.task_bank.duration_mem write port 6.
+  Analyzing scheduler_top.task_bank.duration_mem write port 7.
+  Analyzing scheduler_top.task_bank.duration_mem write port 8.
+
+11.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+11.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\task_bank.id_mem'[0] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.id_mem'[1] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.id_mem'[2] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.id_mem'[3] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.id_mem'[4] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.id_mem'[5] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.id_mem'[6] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.id_mem'[7] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.priority_mem'[0] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.priority_mem'[1] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.priority_mem'[2] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.priority_mem'[3] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.priority_mem'[4] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.priority_mem'[5] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.priority_mem'[6] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.priority_mem'[7] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.deadline_mem'[0] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.deadline_mem'[1] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.deadline_mem'[2] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.deadline_mem'[3] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.deadline_mem'[4] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.deadline_mem'[5] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.deadline_mem'[6] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.deadline_mem'[7] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.duration_mem'[0] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.duration_mem'[1] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.duration_mem'[2] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.duration_mem'[3] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.duration_mem'[4] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.duration_mem'[5] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.duration_mem'[6] in module `\scheduler_top': no output FF found.
+Checking read port `\task_bank.duration_mem'[7] in module `\scheduler_top': no output FF found.
+Checking read port address `\task_bank.id_mem'[0] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.id_mem'[1] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.id_mem'[2] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.id_mem'[3] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.id_mem'[4] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.id_mem'[5] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.id_mem'[6] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.id_mem'[7] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.priority_mem'[0] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.priority_mem'[1] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.priority_mem'[2] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.priority_mem'[3] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.priority_mem'[4] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.priority_mem'[5] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.priority_mem'[6] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.priority_mem'[7] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.deadline_mem'[0] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.deadline_mem'[1] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.deadline_mem'[2] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.deadline_mem'[3] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.deadline_mem'[4] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.deadline_mem'[5] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.deadline_mem'[6] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.deadline_mem'[7] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.duration_mem'[0] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.duration_mem'[1] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.duration_mem'[2] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.duration_mem'[3] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.duration_mem'[4] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.duration_mem'[5] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.duration_mem'[6] in module `\scheduler_top': no address FF found.
+Checking read port address `\task_bank.duration_mem'[7] in module `\scheduler_top': no address FF found.
+
+11.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+
+11.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory scheduler_top.task_bank.id_mem by address:
+  Merging ports 0, 1 (address 3'111).
+  Merging ports 0, 2 (address 3'110).
+  Merging ports 0, 3 (address 3'100).
+  Merging ports 0, 4 (address 3'100).
+  Merging ports 6, 7 (address 3'001).
+Consolidating read ports of memory scheduler_top.task_bank.id_mem by address:
+  Merging ports 1, 2 (address 3'010).
+Consolidating read ports of memory scheduler_top.task_bank.id_mem by address:
+Consolidating write ports of memory scheduler_top.task_bank.id_mem by address:
+  Merging ports 0, 1 (address 3'000).
+  Merging ports 0, 2 (address 3'000).
+  Merging ports 0, 3 (address 3'000).
+  Merging ports 0, 4 (address 3'000).
+  Merging ports 6, 7 (address 3'110).
+Consolidating write ports of memory scheduler_top.task_bank.id_mem by address:
+  Merging ports 1, 2 (address 3'101).
+Consolidating write ports of memory scheduler_top.task_bank.id_mem by address:
+Consolidating read ports of memory scheduler_top.task_bank.priority_mem by address:
+  Merging ports 0, 1 (address 3'111).
+  Merging ports 0, 2 (address 3'110).
+  Merging ports 0, 3 (address 3'100).
+  Merging ports 0, 4 (address 3'100).
+  Merging ports 6, 7 (address 3'001).
+Consolidating read ports of memory scheduler_top.task_bank.priority_mem by address:
+  Merging ports 1, 2 (address 3'010).
+Consolidating read ports of memory scheduler_top.task_bank.priority_mem by address:
+Consolidating write ports of memory scheduler_top.task_bank.priority_mem by address:
+  Merging ports 0, 1 (address 3'000).
+  Merging ports 0, 2 (address 3'000).
+  Merging ports 0, 3 (address 3'000).
+  Merging ports 0, 4 (address 3'000).
+  Merging ports 6, 7 (address 3'110).
+Consolidating write ports of memory scheduler_top.task_bank.priority_mem by address:
+  Merging ports 1, 2 (address 3'101).
+Consolidating write ports of memory scheduler_top.task_bank.priority_mem by address:
+Consolidating read ports of memory scheduler_top.task_bank.deadline_mem by address:
+  Merging ports 0, 1 (address 3'111).
+  Merging ports 0, 2 (address 3'110).
+  Merging ports 0, 3 (address 3'100).
+  Merging ports 0, 4 (address 3'100).
+  Merging ports 6, 7 (address 3'001).
+Consolidating read ports of memory scheduler_top.task_bank.deadline_mem by address:
+  Merging ports 1, 2 (address 3'010).
+Consolidating read ports of memory scheduler_top.task_bank.deadline_mem by address:
+Consolidating write ports of memory scheduler_top.task_bank.deadline_mem by address:
+  Merging ports 0, 1 (address 3'000).
+  Merging ports 0, 2 (address 3'000).
+  Merging ports 0, 3 (address 3'000).
+  Merging ports 0, 4 (address 3'000).
+  Merging ports 6, 7 (address 3'110).
+Consolidating write ports of memory scheduler_top.task_bank.deadline_mem by address:
+  Merging ports 1, 2 (address 3'101).
+Consolidating write ports of memory scheduler_top.task_bank.deadline_mem by address:
+Consolidating read ports of memory scheduler_top.task_bank.duration_mem by address:
+  Merging ports 0, 1 (address 3'111).
+  Merging ports 0, 2 (address 3'110).
+  Merging ports 0, 3 (address 3'100).
+  Merging ports 0, 4 (address 3'100).
+  Merging ports 6, 7 (address 3'001).
+Consolidating read ports of memory scheduler_top.task_bank.duration_mem by address:
+  Merging ports 1, 2 (address 3'010).
+Consolidating read ports of memory scheduler_top.task_bank.duration_mem by address:
+Consolidating write ports of memory scheduler_top.task_bank.duration_mem by address:
+  Merging ports 0, 1 (address 3'000).
+  Merging ports 0, 2 (address 3'000).
+  Merging ports 0, 3 (address 3'000).
+  Merging ports 0, 4 (address 3'000).
+  Merging ports 6, 7 (address 3'110).
+Consolidating write ports of memory scheduler_top.task_bank.duration_mem by address:
+  Merging ports 1, 2 (address 3'101).
+Consolidating write ports of memory scheduler_top.task_bank.duration_mem by address:
+Consolidating write ports of memory scheduler_top.task_bank.id_mem using sat-based resource sharing:
+Consolidating write ports of memory scheduler_top.task_bank.priority_mem using sat-based resource sharing:
+Consolidating write ports of memory scheduler_top.task_bank.deadline_mem using sat-based resource sharing:
+Consolidating write ports of memory scheduler_top.task_bank.duration_mem using sat-based resource sharing:
+
+11.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+11.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+11.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+11.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+
+11.19. Executing OPT pass (performing simple optimizations).
+
+11.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+<suppressed ~53 debug messages>
+
+11.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 335 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 0 unused cells and 24 unused wires.
+<suppressed ~1 debug messages>
+
+11.19.5. Finished fast OPT passes.
+
+11.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \task_bank.id_mem in module \scheduler_top:
+  created 8 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 1 $mux cells.
+  write interface: 24 write mux blocks.
+Mapping memory \task_bank.priority_mem in module \scheduler_top:
+  created 8 $dff cells and 0 static cells of width 3.
+  read interface: 0 $dff and 1 $mux cells.
+  write interface: 24 write mux blocks.
+Mapping memory \task_bank.deadline_mem in module \scheduler_top:
+  created 8 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 1 $mux cells.
+  write interface: 24 write mux blocks.
+Mapping memory \task_bank.duration_mem in module \scheduler_top:
+  created 8 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 1 $mux cells.
+  write interface: 24 write mux blocks.
+
+11.21. Executing OPT pass (performing simple optimizations).
+
+11.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+<suppressed ~109 debug messages>
+
+11.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 474 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Computing hashes of 450 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+<suppressed ~72 debug messages>
+Removed a total of 24 cells.
+
+11.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~438 debug messages>
+
+11.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+    Consolidated identical input bits for $mux cell $flatten\policy_unit.\priority_unit.$procmux$898:
+      Old ports: A={ 2'00 $auto$wreduce.cc:514:run$1340 [0] }, B=3'010, Y=$flatten\policy_unit.\priority_unit.$6\selected_index[2:0]
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$1340 [0] }, B=2'10, Y=$flatten\policy_unit.\priority_unit.$6\selected_index[2:0] [1:0]
+      New connections: $flatten\policy_unit.\priority_unit.$6\selected_index[2:0] [2] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\control_unit.$procmux$693:
+      Old ports: A=2'00, B=2'10, Y=$auto$wreduce.cc:514:run$1339 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$1339 [1]
+      New connections: $auto$wreduce.cc:514:run$1339 [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\policy_unit.\edf_unit.$procmux$1113:
+      Old ports: A={ 2'00 $auto$wreduce.cc:514:run$1337 [0] }, B=3'010, Y=$flatten\policy_unit.\edf_unit.$6\selected_index[2:0]
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$1337 [0] }, B=2'10, Y=$flatten\policy_unit.\edf_unit.$6\selected_index[2:0] [1:0]
+      New connections: $flatten\policy_unit.\edf_unit.$6\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \scheduler_top.
+    Consolidated identical input bits for $mux cell $flatten\policy_unit.\priority_unit.$procmux$912:
+      Old ports: A={ 2'00 $auto$wreduce.cc:514:run$1340 [0] }, B=$flatten\policy_unit.\priority_unit.$6\selected_index[2:0], Y=$flatten\policy_unit.\priority_unit.$5\selected_index[2:0]
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$1340 [0] }, B=$flatten\policy_unit.\priority_unit.$6\selected_index[2:0] [1:0], Y=$flatten\policy_unit.\priority_unit.$5\selected_index[2:0] [1:0]
+      New connections: $flatten\policy_unit.\priority_unit.$5\selected_index[2:0] [2] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\policy_unit.\edf_unit.$procmux$1127:
+      Old ports: A={ 2'00 $auto$wreduce.cc:514:run$1337 [0] }, B=$flatten\policy_unit.\edf_unit.$6\selected_index[2:0], Y=$flatten\policy_unit.\edf_unit.$5\selected_index[2:0]
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$1337 [0] }, B=$flatten\policy_unit.\edf_unit.$6\selected_index[2:0] [1:0], Y=$flatten\policy_unit.\edf_unit.$5\selected_index[2:0] [1:0]
+      New connections: $flatten\policy_unit.\edf_unit.$5\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \scheduler_top.
+    Consolidated identical input bits for $mux cell $flatten\policy_unit.\edf_unit.$procmux$1086:
+      Old ports: A=$flatten\policy_unit.\edf_unit.$5\selected_index[2:0], B=3'011, Y=$flatten\policy_unit.\edf_unit.$8\selected_index[2:0]
+      New ports: A=$flatten\policy_unit.\edf_unit.$5\selected_index[2:0] [1:0], B=2'11, Y=$flatten\policy_unit.\edf_unit.$8\selected_index[2:0] [1:0]
+      New connections: $flatten\policy_unit.\edf_unit.$8\selected_index[2:0] [2] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\policy_unit.\priority_unit.$procmux$871:
+      Old ports: A=$flatten\policy_unit.\priority_unit.$5\selected_index[2:0], B=3'011, Y=$flatten\policy_unit.\priority_unit.$8\selected_index[2:0]
+      New ports: A=$flatten\policy_unit.\priority_unit.$5\selected_index[2:0] [1:0], B=2'11, Y=$flatten\policy_unit.\priority_unit.$8\selected_index[2:0] [1:0]
+      New connections: $flatten\policy_unit.\priority_unit.$8\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \scheduler_top.
+    Consolidated identical input bits for $mux cell $flatten\policy_unit.\edf_unit.$procmux$1100:
+      Old ports: A=$flatten\policy_unit.\edf_unit.$5\selected_index[2:0], B=$flatten\policy_unit.\edf_unit.$8\selected_index[2:0], Y=$flatten\policy_unit.\edf_unit.$7\selected_index[2:0]
+      New ports: A=$flatten\policy_unit.\edf_unit.$5\selected_index[2:0] [1:0], B=$flatten\policy_unit.\edf_unit.$8\selected_index[2:0] [1:0], Y=$flatten\policy_unit.\edf_unit.$7\selected_index[2:0] [1:0]
+      New connections: $flatten\policy_unit.\edf_unit.$7\selected_index[2:0] [2] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\policy_unit.\priority_unit.$procmux$885:
+      Old ports: A=$flatten\policy_unit.\priority_unit.$5\selected_index[2:0], B=$flatten\policy_unit.\priority_unit.$8\selected_index[2:0], Y=$flatten\policy_unit.\priority_unit.$7\selected_index[2:0]
+      New ports: A=$flatten\policy_unit.\priority_unit.$5\selected_index[2:0] [1:0], B=$flatten\policy_unit.\priority_unit.$8\selected_index[2:0] [1:0], Y=$flatten\policy_unit.\priority_unit.$7\selected_index[2:0] [1:0]
+      New connections: $flatten\policy_unit.\priority_unit.$7\selected_index[2:0] [2] = 1'0
+  Optimizing cells in module \scheduler_top.
+Performed a total of 9 changes.
+
+11.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 450 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.21.6. Executing OPT_SHARE pass.
+
+11.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 0 unused cells and 174 unused wires.
+<suppressed ~1 debug messages>
+
+11.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+<suppressed ~1 debug messages>
+
+11.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~437 debug messages>
+
+11.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+Performed a total of 0 changes.
+
+11.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 449 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.21.14. Executing OPT_SHARE pass.
+
+11.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\task_bank.id_mem[0]$1693 ($dff) from module scheduler_top (D = $memory\task_bank.id_mem$wrmux[0][2][0]$y$1737, Q = \task_bank.id_mem[0]).
+Adding EN signal on $memory\task_bank.id_mem[1]$1695 ($dff) from module scheduler_top (D = $memory\task_bank.id_mem$wrmux[1][2][0]$y$1753, Q = \task_bank.id_mem[1]).
+Adding EN signal on $memory\task_bank.id_mem[2]$1697 ($dff) from module scheduler_top (D = $memory\task_bank.id_mem$wrmux[2][2][0]$y$1771, Q = \task_bank.id_mem[2]).
+Adding EN signal on $memory\task_bank.id_mem[3]$1699 ($dff) from module scheduler_top (D = $memory\task_bank.id_mem$wrmux[3][2][0]$y$1785, Q = \task_bank.id_mem[3]).
+Adding EN signal on $memory\task_bank.id_mem[4]$1701 ($dff) from module scheduler_top (D = $memory\task_bank.id_mem$wrmux[4][2][0]$y$1805, Q = \task_bank.id_mem[4]).
+Adding EN signal on $memory\task_bank.id_mem[5]$1703 ($dff) from module scheduler_top (D = $memory\task_bank.id_mem$wrmux[5][2][0]$y$1819, Q = \task_bank.id_mem[5]).
+Adding EN signal on $memory\task_bank.id_mem[6]$1705 ($dff) from module scheduler_top (D = $memory\task_bank.id_mem$wrmux[6][2][0]$y$1835, Q = \task_bank.id_mem[6]).
+Adding EN signal on $memory\task_bank.id_mem[7]$1707 ($dff) from module scheduler_top (D = $memory\task_bank.id_mem$wrmux[7][2][0]$y$1849, Q = \task_bank.id_mem[7]).
+Adding EN signal on $memory\task_bank.duration_mem[0]$2080 ($dff) from module scheduler_top (D = $memory\task_bank.duration_mem$wrmux[0][2][0]$y$2110, Q = \task_bank.duration_mem[0]).
+Adding EN signal on $memory\task_bank.deadline_mem[7]$1979 ($dff) from module scheduler_top (D = $memory\task_bank.deadline_mem$wrmux[7][2][0]$y$2079, Q = \task_bank.deadline_mem[7]).
+Adding EN signal on $memory\task_bank.deadline_mem[5]$1975 ($dff) from module scheduler_top (D = $memory\task_bank.deadline_mem$wrmux[5][2][0]$y$2055, Q = \task_bank.deadline_mem[5]).
+Adding EN signal on $memory\task_bank.duration_mem[3]$2086 ($dff) from module scheduler_top (D = $memory\task_bank.duration_mem$wrmux[3][2][0]$y$2146, Q = \task_bank.duration_mem[3]).
+Adding EN signal on $memory\task_bank.duration_mem[1]$2082 ($dff) from module scheduler_top (D = $memory\task_bank.duration_mem$wrmux[1][2][0]$y$2122, Q = \task_bank.duration_mem[1]).
+Adding EN signal on $memory\task_bank.duration_mem[2]$2084 ($dff) from module scheduler_top (D = $memory\task_bank.duration_mem$wrmux[2][2][0]$y$2134, Q = \task_bank.duration_mem[2]).
+Adding EN signal on $memory\task_bank.duration_mem[4]$2088 ($dff) from module scheduler_top (D = $memory\task_bank.duration_mem$wrmux[4][2][0]$y$2158, Q = \task_bank.duration_mem[4]).
+Adding EN signal on $memory\task_bank.duration_mem[6]$2092 ($dff) from module scheduler_top (D = $memory\task_bank.duration_mem$wrmux[6][2][0]$y$2182, Q = \task_bank.duration_mem[6]).
+Adding EN signal on $memory\task_bank.duration_mem[5]$2090 ($dff) from module scheduler_top (D = $memory\task_bank.duration_mem$wrmux[5][2][0]$y$2170, Q = \task_bank.duration_mem[5]).
+Adding EN signal on $memory\task_bank.duration_mem[7]$2094 ($dff) from module scheduler_top (D = $memory\task_bank.duration_mem$wrmux[7][2][0]$y$2194, Q = \task_bank.duration_mem[7]).
+Adding EN signal on $memory\task_bank.priority_mem[0]$1850 ($dff) from module scheduler_top (D = $memory\task_bank.priority_mem$wrmux[0][2][0]$y$1880, Q = \task_bank.priority_mem[0]).
+Adding EN signal on $memory\task_bank.priority_mem[1]$1852 ($dff) from module scheduler_top (D = $memory\task_bank.priority_mem$wrmux[1][2][0]$y$1892, Q = \task_bank.priority_mem[1]).
+Adding EN signal on $memory\task_bank.priority_mem[2]$1854 ($dff) from module scheduler_top (D = $memory\task_bank.priority_mem$wrmux[2][2][0]$y$1904, Q = \task_bank.priority_mem[2]).
+Adding EN signal on $memory\task_bank.priority_mem[3]$1856 ($dff) from module scheduler_top (D = $memory\task_bank.priority_mem$wrmux[3][2][0]$y$1916, Q = \task_bank.priority_mem[3]).
+Adding EN signal on $memory\task_bank.priority_mem[4]$1858 ($dff) from module scheduler_top (D = $memory\task_bank.priority_mem$wrmux[4][2][0]$y$1928, Q = \task_bank.priority_mem[4]).
+Adding EN signal on $memory\task_bank.priority_mem[5]$1860 ($dff) from module scheduler_top (D = $memory\task_bank.priority_mem$wrmux[5][2][0]$y$1940, Q = \task_bank.priority_mem[5]).
+Adding EN signal on $memory\task_bank.priority_mem[6]$1862 ($dff) from module scheduler_top (D = $memory\task_bank.priority_mem$wrmux[6][2][0]$y$1952, Q = \task_bank.priority_mem[6]).
+Adding EN signal on $memory\task_bank.priority_mem[7]$1864 ($dff) from module scheduler_top (D = $memory\task_bank.priority_mem$wrmux[7][2][0]$y$1964, Q = \task_bank.priority_mem[7]).
+Adding EN signal on $memory\task_bank.deadline_mem[0]$1965 ($dff) from module scheduler_top (D = $memory\task_bank.deadline_mem$wrmux[0][2][0]$y$1995, Q = \task_bank.deadline_mem[0]).
+Adding EN signal on $memory\task_bank.deadline_mem[1]$1967 ($dff) from module scheduler_top (D = $memory\task_bank.deadline_mem$wrmux[1][2][0]$y$2007, Q = \task_bank.deadline_mem[1]).
+Adding EN signal on $memory\task_bank.deadline_mem[2]$1969 ($dff) from module scheduler_top (D = $memory\task_bank.deadline_mem$wrmux[2][2][0]$y$2019, Q = \task_bank.deadline_mem[2]).
+Adding EN signal on $memory\task_bank.deadline_mem[3]$1971 ($dff) from module scheduler_top (D = $memory\task_bank.deadline_mem$wrmux[3][2][0]$y$2031, Q = \task_bank.deadline_mem[3]).
+Adding EN signal on $memory\task_bank.deadline_mem[6]$1977 ($dff) from module scheduler_top (D = $memory\task_bank.deadline_mem$wrmux[6][2][0]$y$2067, Q = \task_bank.deadline_mem[6]).
+Adding EN signal on $memory\task_bank.deadline_mem[4]$1973 ($dff) from module scheduler_top (D = $memory\task_bank.deadline_mem$wrmux[4][2][0]$y$2043, Q = \task_bank.deadline_mem[4]).
+
+11.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+11.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+<suppressed ~64 debug messages>
+
+11.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~405 debug messages>
+
+11.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+Performed a total of 0 changes.
+
+11.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 449 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Computing hashes of 425 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+<suppressed ~72 debug messages>
+Removed a total of 24 cells.
+
+11.21.22. Executing OPT_SHARE pass.
+
+11.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$2195 ($dffe) from module scheduler_top (D = \task_id, Q = \task_bank.id_mem[0], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2198 ($dffe) from module scheduler_top (D = \task_id, Q = \task_bank.id_mem[1], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2201 ($dffe) from module scheduler_top (D = \task_id, Q = \task_bank.id_mem[2], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2204 ($dffe) from module scheduler_top (D = \task_id, Q = \task_bank.id_mem[3], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2207 ($dffe) from module scheduler_top (D = \task_id, Q = \task_bank.id_mem[4], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2210 ($dffe) from module scheduler_top (D = \task_id, Q = \task_bank.id_mem[5], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2213 ($dffe) from module scheduler_top (D = \task_id, Q = \task_bank.id_mem[6], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2216 ($dffe) from module scheduler_top (D = \task_id, Q = \task_bank.id_mem[7], rval = 8'00000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2219 ($dffe) from module scheduler_top (D = \duration, Q = \task_bank.duration_mem[0], rval = 16'0000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2273 ($dffe) from module scheduler_top (D = \deadline, Q = \task_bank.deadline_mem[0], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$2222 ($dffe) from module scheduler_top (D = \deadline, Q = \task_bank.deadline_mem[7], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$2276 ($dffe) from module scheduler_top (D = \deadline, Q = \task_bank.deadline_mem[1], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$2279 ($dffe) from module scheduler_top (D = \deadline, Q = \task_bank.deadline_mem[2], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$2225 ($dffe) from module scheduler_top (D = \deadline, Q = \task_bank.deadline_mem[5], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$2228 ($dffe) from module scheduler_top (D = \duration, Q = \task_bank.duration_mem[3], rval = 16'0000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2231 ($dffe) from module scheduler_top (D = \duration, Q = \task_bank.duration_mem[1], rval = 16'0000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2282 ($dffe) from module scheduler_top (D = \deadline, Q = \task_bank.deadline_mem[3], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$2234 ($dffe) from module scheduler_top (D = \duration, Q = \task_bank.duration_mem[2], rval = 16'0000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2237 ($dffe) from module scheduler_top (D = \duration, Q = \task_bank.duration_mem[4], rval = 16'0000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2240 ($dffe) from module scheduler_top (D = \duration, Q = \task_bank.duration_mem[6], rval = 16'0000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2288 ($dffe) from module scheduler_top (D = \deadline, Q = \task_bank.deadline_mem[4], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$2243 ($dffe) from module scheduler_top (D = \duration, Q = \task_bank.duration_mem[5], rval = 16'0000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2246 ($dffe) from module scheduler_top (D = \duration, Q = \task_bank.duration_mem[7], rval = 16'0000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$2285 ($dffe) from module scheduler_top (D = \deadline, Q = \task_bank.deadline_mem[6], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$2249 ($dffe) from module scheduler_top (D = \task_priority, Q = \task_bank.priority_mem[0], rval = 3'000).
+Adding SRST signal on $auto$ff.cc:337:slice$2252 ($dffe) from module scheduler_top (D = \task_priority, Q = \task_bank.priority_mem[1], rval = 3'000).
+Adding SRST signal on $auto$ff.cc:337:slice$2255 ($dffe) from module scheduler_top (D = \task_priority, Q = \task_bank.priority_mem[2], rval = 3'000).
+Adding SRST signal on $auto$ff.cc:337:slice$2258 ($dffe) from module scheduler_top (D = \task_priority, Q = \task_bank.priority_mem[3], rval = 3'000).
+Adding SRST signal on $auto$ff.cc:337:slice$2261 ($dffe) from module scheduler_top (D = \task_priority, Q = \task_bank.priority_mem[4], rval = 3'000).
+Adding SRST signal on $auto$ff.cc:337:slice$2264 ($dffe) from module scheduler_top (D = \task_priority, Q = \task_bank.priority_mem[5], rval = 3'000).
+Adding SRST signal on $auto$ff.cc:337:slice$2267 ($dffe) from module scheduler_top (D = \task_priority, Q = \task_bank.priority_mem[6], rval = 3'000).
+Adding SRST signal on $auto$ff.cc:337:slice$2270 ($dffe) from module scheduler_top (D = \task_priority, Q = \task_bank.priority_mem[7], rval = 3'000).
+
+11.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 32 unused cells and 88 unused wires.
+<suppressed ~33 debug messages>
+
+11.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+
+11.21.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.21.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scheduler_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~341 debug messages>
+
+11.21.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scheduler_top.
+Performed a total of 0 changes.
+
+11.21.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 393 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.21.30. Executing OPT_SHARE pass.
+
+11.21.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.21.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+
+11.21.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+
+11.21.34. Finished fast OPT passes. (There is nothing left to do.)
+
+11.22. Executing TECHMAP pass (map to technology primitives).
+
+11.22.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+11.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdffce.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$a1665ef28c749ebcdbe9aecd466e644647b56463\_90_alu for cells of type $alu.
+Using template $paramod$1d1e68f77481583066c6d429218f48ea9d5739b3\_90_alu for cells of type $alu.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$025d767fc934a3e7d59a671de523743ebaa07759\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$constmap:a2643a194a522c94ce8b5049034a05d6d918ab05$paramod$958f67b8481f0085798c73d1b2b5ba0ce4c14c1f\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper maccmap for cells of type $macc_v2.
+  add $auto$wreduce.cc:514:run$1336 [1:0] (2 bits, unsigned)
+  add \monitor_unit.deadline_miss_mask [7] (1 bits, unsigned)
+  add \monitor_unit.deadline_miss_mask [6] (1 bits, unsigned)
+  add \monitor_unit.deadline_miss_mask [5] (1 bits, unsigned)
+  add \monitor_unit.deadline_miss_mask [4] (1 bits, unsigned)
+  add \monitor_unit.deadline_miss_mask [3] (1 bits, unsigned)
+  add \monitor_unit.deadline_miss_mask [2] (1 bits, unsigned)
+  packed 3 (3) bits / 3 words into adder tree
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$constmap:aaa79bdfe7451deca7ae697c0784fd1c184bd8f2$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'0
+Creating constmapped module `$paramod$constmap:607b494b2df365c3a17ecbd52631cd9f523938b8$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx'.
+
+11.22.25. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:607b494b2df365c3a17ecbd52631cd9f523938b8$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$3684.
+    dead port 2/2 on $mux $procmux$3690.
+    dead port 2/2 on $mux $procmux$3696.
+Removed 3 multiplexer ports.
+<suppressed ~834 debug messages>
+
+11.22.26. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:607b494b2df365c3a17ecbd52631cd9f523938b8$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx.
+<suppressed ~6 debug messages>
+Removed 0 unused cells and 13 unused wires.
+Using template $paramod$constmap:607b494b2df365c3a17ecbd52631cd9f523938b8$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $pmux.
+Using template $paramod$constmap:66f5b90c626418c45787ce00f3501d466d9a1a3d$paramod$9fd534a8e85f1367b697266785c6c3545dbc60d7\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:5a43f8f5a9662818363094c85632787ad7d6bd36$paramod$3bc42dccc683f8adaddd1d2d9861164873fa59f0\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~4341 debug messages>
+
+11.23. Executing OPT pass (performing simple optimizations).
+
+11.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+<suppressed ~4367 debug messages>
+
+11.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 8175 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Computing hashes of 8003 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Computing hashes of 7929 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Computing hashes of 7898 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Computing hashes of 7888 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+<suppressed ~861 debug messages>
+Removed a total of 287 cells.
+
+11.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 2451 unused cells and 2198 unused wires.
+<suppressed ~2452 debug messages>
+
+11.23.5. Finished fast OPT passes.
+
+11.24. Executing ABC pass (technology mapping using ABC).
+
+11.24.1. Extracting gate netlist of module `\scheduler_top' to `<abc-temp-dir>/input.blif'..
+
+11.24.1.1. Executed ABC.
+Extracted 4836 gates and 5426 wires to a netlist network with 588 inputs and 160 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Jul  9 2026 18:17:30)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+11.24.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:     1053
+ABC RESULTS:            ANDNOT cells:      274
+ABC RESULTS:               MUX cells:      574
+ABC RESULTS:              NAND cells:      840
+ABC RESULTS:               NOR cells:       88
+ABC RESULTS:               NOT cells:       38
+ABC RESULTS:                OR cells:      153
+ABC RESULTS:             ORNOT cells:      758
+ABC RESULTS:              XNOR cells:      156
+ABC RESULTS:               XOR cells:       42
+ABC RESULTS:        internal signals:     4678
+ABC RESULTS:           input signals:      588
+ABC RESULTS:          output signals:      160
+Removing temp directory.
+Removing global temp directory.
+
+11.25. Executing OPT pass (performing simple optimizations).
+
+11.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scheduler_top.
+
+11.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scheduler_top'.
+Computing hashes of 4577 cells of `\scheduler_top'.
+Finding duplicate cells in `\scheduler_top'.
+Removed a total of 0 cells.
+
+11.25.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.25.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scheduler_top..
+Removed 0 unused cells and 2412 unused wires.
+<suppressed ~15 debug messages>
+
+11.25.5. Finished fast OPT passes.
+
+11.26. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `scheduler_top'. Setting top module to scheduler_top.
+
+11.26.1. Analyzing design hierarchy..
+Top module:  \scheduler_top
+
+11.26.2. Analyzing design hierarchy..
+Top module:  \scheduler_top
+Removed 0 unused modules.
+
+11.27. Printing statistics.
+
+=== scheduler_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     4002 wires
+     7338 wire bits
+      131 public wires
+     3352 public wire bits
+       27 ports
+      200 port bits
+     4577 cells
+      274   $_ANDNOT_
+     1053   $_AND_
+      574   $_MUX_
+      840   $_NAND_
+       88   $_NOR_
+       38   $_NOT_
+      758   $_ORNOT_
+      153   $_OR_
+      472   $_SDFFCE_PN0P_
+       79   $_SDFFE_PP0P_
+       42   $_SDFF_PP0_
+      156   $_XNOR_
+       42   $_XOR_
+        8   $scopeinfo
+
+11.28. Executing CHECK pass (checking for obvious problems).
+Checking module scheduler_top...
+Found and reported 0 problems.
+
+12. Printing statistics.
+
+=== scheduler_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     4002 wires
+     7338 wire bits
+      131 public wires
+     3352 public wire bits
+       27 ports
+      200 port bits
+     4577 cells
+      274   $_ANDNOT_
+     1053   $_AND_
+      574   $_MUX_
+      840   $_NAND_
+       88   $_NOR_
+       38   $_NOT_
+      758   $_ORNOT_
+      153   $_OR_
+      472   $_SDFFCE_PN0P_
+       79   $_SDFFE_PP0P_
+       42   $_SDFF_PP0_
+      156   $_XNOR_
+       42   $_XOR_
+        8   $scopeinfo
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module scheduler_top...
+Found and reported 0 problems.
+
+14. Executing JSON backend.
+
+End of script. Logfile hash: b38d864818, time: 1.87s, user: 0.65s, system: 0.41s, MEM: 49.27 MB peak
+Yosys 0.66 (git sha1 86f2ddebce7e98ce7cacc27e8a5c14cb53b51b51)
+Time spent: 41% 1x abc (0 sec), 13% 40x opt_expr (0 sec), ...

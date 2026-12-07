@@ -1,0 +1,18 @@
+=============================================
+HARDWARE RESOURCE UTILIZATION
+=============================================
+Total cells: 4577
+$_AND_                      1053
+$_NAND_                      840
+$_ORNOT_                     758
+$_MUX_                       574
+$_SDFFCE_PN0P_               472
+$_ANDNOT_                    274
+$_XNOR_                      156
+$_OR_                        153
+$_NOR_                        88
+$_SDFFE_PP0P_                 79
+$_XOR_                        42
+$_SDFF_PP0_                   42
+$_NOT_                        38
+$scopeinfo                     8

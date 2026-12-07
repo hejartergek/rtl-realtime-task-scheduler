@@ -1,0 +1,25 @@
+VCD info: dumpfile results/scheduler_top.vcd opened for output.
+--- FIXED PRIORITY ---
+PASS: ID=1 time=15 deadline=100 miss=0
+PASS: ID=2 time=23 deadline=40 miss=0
+PASS: ID=3 time=32 deadline=80 miss=0
+PASS: ID=4 time=39 deadline=60 miss=0
+PASS: ID=5 time=47 deadline=120 miss=0
+PASS: Fixed Priority ordering
+--- EDF ---
+PASS: ID=2 time=13 deadline=40 miss=0
+PASS: ID=4 time=20 deadline=60 miss=0
+PASS: ID=3 time=29 deadline=80 miss=0
+PASS: ID=1 time=39 deadline=100 miss=0
+PASS: ID=5 time=47 deadline=120 miss=0
+PASS: EDF ordering
+PASS: Waiting deadline detection
+PASS: ID=10 time=26 deadline=5 miss=1
+PASS: Active deadline detection
+PASS: ID=20 time=26 deadline=1000 miss=0
+PASS: ID=21 time=33 deadline=1000 miss=0
+PASS: Non-preemptive execution
+PASS: ID=30 time=11 deadline=10 miss=0
+PASS: Exact deadline completion
+ALL SYSTEM TESTS PASSED
+tb/scheduler_top_tb.v:270: $finish called at 1790000 (1ps)

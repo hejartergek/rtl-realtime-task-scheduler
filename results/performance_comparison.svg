@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650">
+<rect width="900" height="650" fill="#0f172a"/>
+<g font-family="Arial" fill="#e2e8f0">
+<text x="40" y="45" font-size="25" font-weight="bold">RTL Scheduler Performance</text>
+<text x="40" y="75" font-size="14">Fixed Priority vs Earliest Deadline First</text>
+<text x="40" y="120" font-size="17">Average waiting (cycles)</text>
+<text x="40" y="153" font-size="14">FP</text>
+<rect x="100" y="135" width="580.0" height="24" rx="4" fill="#3b82f6"/>
+<text x="690.0" y="153" font-size="14">59.62</text>
+<text x="40" y="188" font-size="14">EDF</text>
+<rect x="100" y="170" width="475.4297693920335" height="24" rx="4" fill="#22c55e"/>
+<text x="585.4297693920334" y="188" font-size="14">48.88</text>
+<text x="40" y="245" font-size="17">Average turnaround (cycles)</text>
+<text x="40" y="278" font-size="14">FP</text>
+<rect x="100" y="260" width="580.0" height="24" rx="4" fill="#3b82f6"/>
+<text x="690.0" y="278" font-size="14">68.12</text>
+<text x="40" y="313" font-size="14">EDF</text>
+<rect x="100" y="295" width="488.4770642201835" height="24" rx="4" fill="#22c55e"/>
+<text x="598.4770642201835" y="313" font-size="14">57.38</text>
+<text x="40" y="370" font-size="17">Scheduling latency (cycles)</text>
+<text x="40" y="403" font-size="14">FP</text>
+<rect x="100" y="385" width="580.0" height="24" rx="4" fill="#3b82f6"/>
+<text x="690.0" y="403" font-size="14">2.00</text>
+<text x="40" y="438" font-size="14">EDF</text>
+<rect x="100" y="420" width="580.0" height="24" rx="4" fill="#22c55e"/>
+<text x="690.0" y="438" font-size="14">2.00</text>
+<text x="40" y="495" font-size="17">Deadline miss rate (%)</text>
+<text x="40" y="528" font-size="14">FP</text>
+<rect x="100" y="510" width="580.0" height="24" rx="4" fill="#3b82f6"/>
+<text x="690.0" y="528" font-size="14">50.00</text>
+<text x="40" y="563" font-size="14">EDF</text>
+<rect x="100" y="545" width="0.0" height="24" rx="4" fill="#22c55e"/>
+<text x="110.0" y="563" font-size="14">0.00</text>
+</g></svg>

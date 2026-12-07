@@ -1,0 +1,34 @@
+
+==================================================
+FIXED PRIORITY
+==================================================
+completed_tasks                      : 8
+execution_order                      : [1, 6, 2, 3, 7, 4, 5, 8]
+average_waiting_cycles               : 59.62
+maximum_waiting_cycles               : 100
+average_execution_cycles             : 8.50
+average_turnaround_cycles            : 68.12
+average_scheduling_latency           : 2
+maximum_scheduling_latency           : 2
+deadline_misses                      : 4
+deadline_miss_rate                   : 50.00
+makespan_cycles                      : 113
+throughput_tasks_per_second          : 7079646.02
+
+==================================================
+EDF
+==================================================
+completed_tasks                      : 8
+execution_order                      : [2, 4, 7, 3, 6, 1, 5, 8]
+average_waiting_cycles               : 48.88
+maximum_waiting_cycles               : 100
+average_execution_cycles             : 8.50
+average_turnaround_cycles            : 57.38
+average_scheduling_latency           : 2
+maximum_scheduling_latency           : 2
+deadline_misses                      : 0
+deadline_miss_rate                   : 0.00
+makespan_cycles                      : 113
+throughput_tasks_per_second          : 7079646.02
+
+Performance analysis completed.

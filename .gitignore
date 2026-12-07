@@ -1,0 +1,26 @@
+# Simulation binaries
+results/*_sim
+*.vvp
+*.out
+
+# Waveform files
+*.vcd
+*.fst
+
+# Generated netlists
+results/scheduler_flat.json
+results/scheduler_netlist.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Operating system
+.DS_Store
+Thumbs.db

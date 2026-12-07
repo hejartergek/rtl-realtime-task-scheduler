@@ -1,0 +1,21 @@
+VCD info: dumpfile results/benchmark.vcd opened for output.
+Mode=0 ID=1 Finish=32 Miss=0
+Mode=0 ID=6 Finish=45 Miss=0
+Mode=0 ID=2 Finish=55 Miss=1
+Mode=0 ID=3 Finish=70 Miss=1
+Mode=0 ID=7 Finish=79 Miss=1
+Mode=0 ID=4 Finish=89 Miss=1
+Mode=0 ID=5 Finish=104 Miss=0
+Mode=0 ID=8 Finish=115 Miss=0
+BENCHMARK COMPLETE: mode=0
+Mode=1 ID=2 Finish=17 Miss=0
+Mode=1 ID=4 Finish=27 Miss=0
+Mode=1 ID=7 Finish=36 Miss=0
+Mode=1 ID=3 Finish=51 Miss=0
+Mode=1 ID=6 Finish=64 Miss=0
+Mode=1 ID=1 Finish=89 Miss=0
+Mode=1 ID=5 Finish=104 Miss=0
+Mode=1 ID=8 Finish=115 Miss=0
+BENCHMARK COMPLETE: mode=1
+ALL BENCHMARKS COMPLETED
+tb/scheduler_benchmark_tb.v:219: $finish called at 2380000 (1ps)

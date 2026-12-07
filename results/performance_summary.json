@@ -1,0 +1,48 @@
+{
+    "Fixed Priority": {
+        "completed_tasks": 8,
+        "execution_order": [
+            1,
+            6,
+            2,
+            3,
+            7,
+            4,
+            5,
+            8
+        ],
+        "average_waiting_cycles": 59.625,
+        "maximum_waiting_cycles": 100,
+        "average_execution_cycles": 8.5,
+        "average_turnaround_cycles": 68.125,
+        "average_scheduling_latency": 2,
+        "maximum_scheduling_latency": 2,
+        "deadline_misses": 4,
+        "deadline_miss_rate": 50.0,
+        "makespan_cycles": 113,
+        "throughput_tasks_per_second": 7079646.017699115
+    },
+    "EDF": {
+        "completed_tasks": 8,
+        "execution_order": [
+            2,
+            4,
+            7,
+            3,
+            6,
+            1,
+            5,
+            8
+        ],
+        "average_waiting_cycles": 48.875,
+        "maximum_waiting_cycles": 100,
+        "average_execution_cycles": 8.5,
+        "average_turnaround_cycles": 57.375,
+        "average_scheduling_latency": 2,
+        "maximum_scheduling_latency": 2,
+        "deadline_misses": 0,
+        "deadline_miss_rate": 0.0,
+        "makespan_cycles": 113,
+        "throughput_tasks_per_second": 7079646.017699115
+    }
+}
